@@ -1,0 +1,189 @@
+/* Ribbon: the one label-on-a-card component. Every colour comes from the --rb-* tokens in
+   styles/tokens/semantic.css; positions use logical properties so right-to-left needs no override
+   except the corner diagonal. Ribbons are labels: no hover, no transition, no focus. */
+
+.rb {
+  /* size tokens (sm default) */
+  --rb-fs: 0.625rem;
+  --rb-px: 0.5rem;
+  --rb-py: 0.14rem;
+  --rb-icon: 11px;
+  /* tone roles, filled in by the tone-* classes below */
+  --t-tone: var(--rb-neutral-tone);
+  --t-text: var(--rb-neutral-text);
+  --t-solid: var(--rb-neutral-solid);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: var(--rb-fs);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  padding: var(--rb-py) var(--rb-px);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.sizeMd {
+  --rb-fs: 0.72rem;
+  --rb-px: 0.7rem;
+  --rb-py: 0.22rem;
+  --rb-icon: 13px;
+}
+
+.tone-neutral   { --t-tone: var(--rb-neutral-tone);   --t-text: var(--rb-neutral-text);   --t-solid: var(--rb-neutral-solid); }
+.tone-brand     { --t-tone: var(--rb-brand-tone);     --t-text: var(--rb-brand-text);     --t-solid: var(--rb-brand-solid); }
+.tone-highlight { --t-tone: var(--rb-highlight-tone); --t-text: var(--rb-highlight-text); --t-solid: var(--rb-highlight-solid); }
+.tone-success   { --t-tone: var(--rb-success-tone);   --t-text: var(--rb-success-text);   --t-solid: var(--rb-success-solid); }
+.tone-info      { --t-tone: var(--rb-info-tone);      --t-text: var(--rb-info-text);      --t-solid: var(--rb-info-solid); }
+.tone-warning   { --t-tone: var(--rb-warning-tone);   --t-text: var(--rb-warning-text);   --t-solid: var(--rb-warning-solid); }
+.tone-danger    { --t-tone: var(--rb-danger-tone);    --t-text: var(--rb-danger-text);    --t-solid: var(--rb-danger-solid); }
+
+/* soft: tinted fill, coloured text (default for inline) */
+.soft {
+  background: color-mix(in srgb, var(--t-tone) 15%, transparent);
+  border-color: color-mix(in srgb, var(--t-tone) 35%, transparent);
+  color: var(--t-text);
+}
+
+/* solid: filled tone, dark text (default for top, corner and edge) */
+.solid {
+  background: var(--t-solid);
+  color: var(--rb-on-solid);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.icon svg {
+  inline-size: var(--rb-icon);
+  block-size: var(--rb-icon);
+}
+
+.label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- positions ---- */
+
+/* top: a tab straddling the card's top border, centred. The card must be position: relative. */
+.top {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  z-index: 1;
+}
+
+[dir="rtl"] .top {
+  translate: 50% -50%;
+}
+
+/* corner: the band lives in a clip box that never takes pointer events. The card reserves
+   its area (see --rb-reserve) and may set --rb-card-radius to its own corner radius. */
+.clip {
+  /* --rb-c is the distance from the card corner to the band's centre line, measured along the card's
+     top and end edges together. Ribbon.tsx raises it for longer labels so the text fits inside the
+     visible part of the diagonal; the default suits a label of about six letters. */
+  --rb-c: 3.17rem;
+  --rb-s: calc(var(--rb-c) + 1.58rem);
+  position: absolute;
+  inset-block-start: -1px;
+  inline-size: var(--rb-s);
+  block-size: var(--rb-s);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.clipEnd {
+  inset-inline-end: -1px;
+  border-start-end-radius: var(--rb-card-radius, 14px);
+}
+
+.clipStart {
+  inset-inline-start: -1px;
+  border-start-start-radius: var(--rb-card-radius, 14px);
+}
+
+.corner {
+  --rb-w: calc(var(--rb-s) * 1.45);
+  position: absolute;
+  inline-size: var(--rb-w);
+  max-inline-size: none; /* the base .rb caps at 100% of the clip, which shifted the centre off the diagonal and cut the label */
+  justify-content: center;
+  border-radius: 0;
+  /* the band's centre sits 46% of --rb-c from the top and 54% from the outer edge */
+  inset-block-start: calc(var(--rb-c) * 0.464 - 0.52rem);
+  text-align: center;
+  padding-inline: 0;
+}
+
+.clipEnd .corner {
+  inset-inline-end: calc(var(--rb-c) * 0.536 - var(--rb-w) / 2);
+  transform: rotate(45deg);
+}
+
+.clipStart .corner {
+  inset-inline-start: calc(var(--rb-c) * 0.536 - var(--rb-w) / 2);
+  transform: rotate(-45deg);
+}
+
+[dir="rtl"] .clipEnd .corner {
+  transform: rotate(-45deg);
+}
+
+[dir="rtl"] .clipStart .corner {
+  transform: rotate(45deg);
+}
+
+/* edge: a 4px stripe on the start side. Colour only; the label stays for screen readers and
+   the card must also state the same fact as visible text. */
+.edge {
+  position: absolute;
+  inset-block: 12px;
+  inset-inline-start: 0;
+  inline-size: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--t-solid);
+  overflow: hidden;
+}
+
+[dir="rtl"] .edge {
+  border-radius: 4px 0 0 4px;
+}
+
+.edge .label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .rb {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .edge {
+    background: CanvasText;
+  }
+}

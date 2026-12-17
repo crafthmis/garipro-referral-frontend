@@ -1,0 +1,264 @@
+.tableWrapper {
+  border: 1px solid var(--color-card-border);
+  border-radius: 14px;
+  overflow-x: auto;
+  backdrop-filter: blur(7px);
+  background-color: rgba(11, 98, 74, 0.40); /* pending Stage-0 extension: single/rare use, no token yet -- see docs/design-tokens.md */
+  background-image:
+    radial-gradient(ellipse 110% 100% at 0% 0%, var(--tint-accent-400-30, rgba(52, 211, 153, 0.30)) 0%, var(--tint-accent-18) 30%, rgba(6, 120, 90, 0.10) 62%, rgba(5, 70, 54, 0) 100%),
+    radial-gradient(ellipse 90% 90% at 100% 100%, rgba(52, 211, 153, 0.20) 0%, var(--tint-accent-600-12) 38%, rgba(5, 66, 51, 0) 100%),
+    linear-gradient(155deg, var(--tint-accent-10) 0%, rgba(6, 88, 67, 0.22) 50%, rgba(4, 58, 45, 0.42) 100%);
+  box-shadow: 0 4px 24px var(--shadow-black-35);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: rgba(4, 58, 45, 0.5); /* pending Stage-0 extension: single/rare use, no token yet -- see docs/design-tokens.md */
+  border-bottom: 1px solid var(--tint-support-40);
+}
+
+.table th {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-support);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border-white-06, rgba(255, 255, 255, 0.06));
+  color: var(--amx-slate-300);
+  font-size: var(--font-size-sm);
+}
+
+.table.dense th,
+.table.dense td {
+  padding-inline: 0.65rem;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: rgba(216, 239, 230, 0.04); /* new --amx-slate-400 (green-tinted, 2026-08-23), same alpha as before -- single/rare use, no token yet */
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover td {
+    background: var(--tint-accent-08);
+  }
+}
+
+.table tbody tr:active td {
+  background: var(--tint-accent-15);
+}
+
+/* Optional selected-row style: strong-gold inset edge on the first cell. */
+.table tbody tr.selected td {
+  background: var(--tint-highlight-8);
+}
+
+.table tbody tr.selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-highlight-strong);
+}
+
+/* DataTable adds .hideLow and .scrollable to the wrapper only for tables that opt in with
+   lowPriority / stickyEnd columns, and only while the table does not fit its container. */
+.hideLow .table th.lowPriority,
+.hideLow .table td.lowPriority {
+  display: none;
+}
+
+/* Sticky cells need an opaque background. These match the translucent wrapper, header, zebra and hover
+   colours as rendered (sampled from the screen); keep them in step with those rules above. The shadow
+   shows that the other columns scroll underneath. */
+.scrollable .table th.stickyEnd,
+.scrollable .table td.stickyEnd {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  box-shadow: -6px 0 8px -6px rgba(0, 0, 0, 0.35);
+}
+
+.scrollable .table th.stickyEnd {
+  background-color: rgb(6, 66, 52);
+}
+
+.scrollable .table td.stickyEnd {
+  background-color: rgb(6, 75, 59);
+}
+
+.scrollable .table tbody tr:nth-child(even) td.stickyEnd {
+  background-color: rgb(14, 81, 66);
+}
+
+@media (hover: hover) {
+  .scrollable .table tbody tr:hover td.stickyEnd {
+    background-color: rgb(8, 86, 65);
+  }
+}
+
+.scrollable .table tbody tr:active td.stickyEnd {
+  background-color: rgb(10, 98, 74);
+}
+
+.scrollable .table tbody tr.selected td.stickyEnd {
+  background-color: rgb(30, 84, 62);
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.alignCenter {
+  text-align: center;
+}
+
+.statusCell {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  color: var(--amx-slate-400);
+}
+
+.paginationWrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0.6rem 1.1rem;
+  border-top: 1px solid var(--border-white-08);
+  background: rgba(4, 58, 45, 0.5); /* pending Stage-0 extension: single/rare use, no token yet -- see docs/design-tokens.md */
+  flex-wrap: wrap;
+}
+
+.pageSizeField {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--amx-slate-500);
+}
+
+.pageSizeField select {
+  background: #0b3d2f;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--radius-control-sm);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  transition: border-color var(--transition-ui) var(--ease-out), background var(--transition-ui) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .pageSizeField select:hover {
+    background: #0f4a39;
+    border-color: var(--tint-support-40);
+  }
+}
+
+.pageSizeField select:focus-visible {
+  outline: 2px solid var(--color-support);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageSizeField select {
+    transition: none;
+  }
+}
+
+.pageSizeField select option {
+  background: #0b3d2f;
+  color: #fff;
+}
+
+/* Visually hidden caption (kept for screen readers). */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Body row header (th scope="row"): looks exactly like a body cell. */
+.table tbody th.rowHeader {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border-white-06, rgba(255, 255, 255, 0.06));
+  color: var(--amx-slate-300);
+  font-size: var(--font-size-sm);
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+}
+
+.table.dense tbody th.rowHeader {
+  padding-inline: 0.65rem;
+}
+
+.table tbody tr:nth-child(even) th.rowHeader {
+  background: rgba(216, 239, 230, 0.04);
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover th.rowHeader {
+    background: var(--tint-accent-08);
+  }
+}
+
+.table tbody tr.selected th.rowHeader {
+  background: var(--tint-highlight-8);
+  box-shadow: inset 3px 0 0 var(--color-highlight-strong);
+}
+
+/* Sortable header: the button looks like the header text. */
+.sortButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: var(--color-highlight);
+}
+
+.sortButton:focus-visible {
+  outline: 2px solid var(--color-support);
+  outline-offset: 2px;
+}
+
+.table th[aria-sort='ascending'],
+.table th[aria-sort='descending'] {
+  color: var(--color-highlight);
+}
+
+/* A row that opens something on click. */
+.table tbody tr.clickable {
+  cursor: pointer;
+}
+
+/* The closing (total) row. */
+.table tfoot td {
+  border-top: 1px solid var(--tint-support-40);
+  color: var(--ink-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}

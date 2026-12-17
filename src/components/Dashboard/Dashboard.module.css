@@ -1,0 +1,71 @@
+.panel {
+  position: relative;
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--surface-raised-80);
+  border: 1px solid var(--border-white-07);
+  border-radius: 0.75rem;
+}
+
+.panelTitle {
+  margin: 0 0 0.75rem;
+  color: var(--amx-slate-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: var(--surface-raised-80);
+  border: 1px solid var(--border-white-07);
+  border-radius: 0.75rem;
+  color: var(--amx-slate-200);
+  transition: all 0.2s ease;
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    background: var(--tint-support-12);
+    border-color: var(--tint-support-25);
+  }
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--color-support);
+  outline-offset: 2px;
+}
+
+.tileIcon {
+  flex: none;
+  color: var(--amx-emerald-300);
+}
+
+.tileTitle {
+  margin: 0;
+  color: var(--amx-slate-100);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.tileText {
+  margin: 0.25rem 0 0;
+  color: var(--amx-slate-500);
+  font-size: 0.8125rem;
+}
+
+.soon {
+  margin-left: 0.5rem;
+  color: var(--color-warning);
+  font-size: 0.75rem;
+}

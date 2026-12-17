@@ -1,0 +1,15 @@
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dialogBody {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dialogText {
+  margin: 0;
+  color: var(--amx-slate-200);
+  font-size: var(--font-size-sm);
+}

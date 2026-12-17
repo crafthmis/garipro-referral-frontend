@@ -1,0 +1,15 @@
+.form {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 28rem;
+}
+
+.help {
+  margin: 0 0 1rem;
+  color: var(--amx-slate-500);
+  font-size: var(--font-size-sm);
+}
+
+.submitSpacing {
+  margin-top: 1rem;
+}

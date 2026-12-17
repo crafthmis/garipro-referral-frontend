@@ -1,0 +1,36 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--amx-white);
+  background: linear-gradient(to bottom right, var(--amx-emerald-900), var(--amx-slate-900));
+}
+
+.shellHidden {
+  visibility: hidden;
+}
+
+.main {
+  flex-grow: 1;
+}
+
+.mainWithRail {
+  padding-left: 0;
+}
+
+@media (min-width: 1024px) {
+  .mainWithRail {
+    padding-left: var(--sidebar-rail-width, 280px);
+  }
+
+  .menuButtonWrap {
+    display: none;
+  }
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: var(--amx-slate-500);
+}

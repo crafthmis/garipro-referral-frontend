@@ -1,0 +1,20 @@
+.card {
+  background: radial-gradient(ellipse at top left, 
+    var(--tint-accent-15) 0%,
+    var(--tint-accent-600-12) 25%,
+    var(--tint-accent-900-80) 50%,
+    var(--surface-ground-95) 100%
+  ),
+  radial-gradient(ellipse at bottom right, 
+    var(--tint-accent-15) 40%,
+    var(--tint-accent-600-12) 25%,
+    var(--tint-accent-900-80) 50%,
+    var(--surface-ground-95) 80%
+  );
+  border-radius: 12px;
+  padding: 32px;
+  border: 1px solid var(--color-card-border);
+  box-shadow: 0 10px 15px -3px var(--shadow-black-10), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* pending Stage-0 extension: single/rare use, no token yet -- see docs/design-tokens.md */
+  width: 100%; /* Max width for login forms */
+  margin: 0 auto;
+} 

@@ -1,0 +1,100 @@
+/* Rewritten off Tailwind's stock `slate` utility classes (2026-08-23) --
+   those are Tailwind's own unmodified blue-gray palette, independent of our
+   --amx-slate-* custom properties, so they never followed the GariPro Stack
+   System palette adoption. Plain CSS + our tokens instead, same visual intent. */
+.paginationContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navButton {
+  position: relative; /* anchors the hover strip (F#34) */
+  width: 1.9rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control-sm);
+  border: 1px solid var(--border-white-14, rgba(255, 255, 255, 0.13));
+  background: var(--border-white-03, rgba(255, 255, 255, 0.03));
+  color: var(--amx-slate-400);
+  cursor: pointer;
+  transition: border-color var(--transition-ui) var(--ease-out), color var(--transition-ui) var(--ease-out), background var(--transition-ui) var(--ease-out), transform var(--transition-ui) var(--ease-out);
+}
+
+.navButton svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (hover: hover) {
+  .navButton:hover:not(.navButtonDisabled) {
+    border-color: var(--tint-support-40);
+    color: var(--color-support);
+    background: var(--tint-support-12);
+    transform: translateY(var(--lift-hover));
+  }
+}
+
+.navButton:active:not(.navButtonDisabled) {
+  transform: scale(var(--press-scale));
+  filter: brightness(0.92);
+}
+
+.navButton:focus-visible {
+  outline: 2px solid var(--color-support);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navButton {
+    transition: none;
+  }
+
+  .navButton:hover:not(.navButtonDisabled),
+  .navButton:active:not(.navButtonDisabled) {
+    transform: none;
+  }
+}
+
+.navButtonDisabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginationText {
+  font-size: 0.78rem;
+  color: var(--amx-slate-500);
+}
+
+.paginationNumbers {
+  color: var(--amx-slate-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.currentPage {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0 0.45rem;
+  text-align: center;
+  border-radius: 999px;
+  color: var(--color-highlight);
+  background: var(--tint-highlight-15);
+  border: 1px solid var(--tint-highlight-40);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* The hover lift moves the page button off a pointer resting on its bottom row, which ended the hover and made it
+   flicker every frame (tracker F#34, same fix as the shared Button). An invisible strip under it keeps the pointer on it. */
+@media (hover: hover) {
+  .navButton:hover:not(.navButtonDisabled)::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    bottom: calc(var(--lift-hover) - 1px);
+    height: calc(1px - var(--lift-hover));
+  }
+}

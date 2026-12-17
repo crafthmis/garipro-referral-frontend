@@ -1,0 +1,23 @@
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border-white-14);
+  border-radius: var(--radius-control);
+  color: var(--amx-slate-100);
+  font-size: var(--font-size-sm);
+}
+
+.success {
+  border-color: color-mix(in srgb, var(--color-feedback-positive) 45%, transparent);
+  background: color-mix(in srgb, var(--color-feedback-positive) 12%, transparent);
+}
+
+.warning {
+  border-color: color-mix(in srgb, var(--color-warning) 45%, transparent);
+  background: color-mix(in srgb, var(--color-warning) 12%, transparent);
+}
+
+.error {
+  border-color: color-mix(in srgb, var(--color-feedback-violation) 45%, transparent);
+  background: color-mix(in srgb, var(--color-feedback-violation) 12%, transparent);
+}

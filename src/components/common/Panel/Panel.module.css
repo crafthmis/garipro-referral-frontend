@@ -1,0 +1,17 @@
+.panel {
+  position: relative;
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--surface-raised-80);
+  border: 1px solid var(--border-white-07);
+  border-radius: 0.75rem;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  color: var(--amx-slate-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

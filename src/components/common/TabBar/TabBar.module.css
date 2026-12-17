@@ -1,0 +1,17 @@
+.wrap { position: relative; max-inline-size: 100%; min-width: 0; }
+.row { display: flex; gap: 0.25rem; overflow-x: auto; padding-bottom: 0.125rem; scrollbar-width: none; scroll-behavior: smooth; }
+.row::-webkit-scrollbar { display: none; }
+.tab { border: 0; background: transparent; padding: 0.5rem 0.875rem; border-radius: 0.5rem; color: var(--amx-slate-600); font: inherit; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.tab:hover:not(:disabled) { color: var(--amx-slate-100); }
+.tab:disabled { opacity: 0.45; cursor: not-allowed; }
+.tab[aria-selected='true'] { background: var(--surface-raised-70); color: var(--amx-slate-100); box-shadow: inset 0 -2px 0 var(--amx-gold-500); }
+.tab:focus-visible { outline: 2px solid var(--amx-gold-300); outline-offset: 2px; }
+.count { font-size: 0.6875rem; font-weight: 600; padding: 0.0625rem 0.4375rem; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
+.tab[aria-selected='true'] .count { background: var(--amx-gold-500); color: var(--amx-slate-900); font-weight: 700; }
+
+/* Edge fades show only on a side that still has hidden tabs; they never catch clicks. */
+.fade { position: absolute; top: 0; bottom: 0; width: 2.25rem; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.fadeRight { right: 0; background: linear-gradient(90deg, transparent, var(--bg-page-base)); }
+.fadeLeft { left: 0; background: linear-gradient(270deg, transparent, var(--bg-page-base)); }
+.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .row { scroll-behavior: auto; } .fade { transition: none; } }

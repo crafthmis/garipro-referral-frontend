@@ -1,0 +1,28 @@
+.form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+}
+
+.optionsTitle {
+  margin: 0.5rem 0 0;
+  color: var(--amx-slate-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.optionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

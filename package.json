@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3611",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "lint:css": "stylelint \"src/**/*.module.css\""
+    "lint:css": "stylelint \"src/**/*.module.css\"",
+    "test:api": "node --experimental-strip-types --no-warnings --test src/api/__tests__/*.node.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

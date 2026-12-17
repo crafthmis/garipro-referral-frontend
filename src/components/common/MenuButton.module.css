@@ -1,0 +1,6 @@
+.menuButton {
+  position: fixed;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 80;
+}

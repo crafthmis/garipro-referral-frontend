@@ -1,0 +1,152 @@
+/* ── Horizontal grid ──────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--stat-min-col, 190px), 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  position: relative;
+  background: var(--surface-raised-80);
+  border: 1px solid var(--border-white-08);
+  border-radius: var(--radius-card);
+  padding-block: 1.05rem;
+  padding-inline: 1.45rem 1.2rem;
+}
+
+/* ── Vertical stack ───────────────────────────────────────────────────── */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-raised-80);
+  border: 1px solid var(--border-white-08);
+  border-radius: var(--radius-card);
+  padding: 0.2rem 0.9rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.1rem;
+  border-bottom: 1px solid var(--border-white-08);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+/* ── Compact inline row (shares a row with other controls, e.g. search) ─ */
+
+/* grid-auto-flow:column (not auto-fit) -- this sits beside other controls
+   in a flex row (e.g. a search bar), where the flex-allocated width can be
+   narrow enough that auto-fit collapses to a single column and the chips
+   stack vertically instead of staying in one row. auto-columns keeps them
+   side by side regardless of how little width the flex item is given. */
+.compactRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(3.5rem, auto);
+  gap: 1px;
+  background: var(--border-white-08);
+  border: 1px solid var(--border-white-08);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.chip {
+  background: var(--stat-tint);
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.chip.variant-neutral { --stat-accent: var(--amx-slate-400); --stat-tint: var(--border-white-10); }
+.variant-green   { --stat-accent: var(--amx-emerald-400); --stat-tint: var(--tint-success-15); }
+.variant-gold    { --stat-accent: var(--color-highlight-strong); --stat-tint: var(--tint-highlight-15); }
+.variant-orange  { --stat-accent: var(--rb-warning-tone); --stat-tint: color-mix(in srgb, var(--rb-warning-tone) 15%, transparent); }
+.variant-red     { --stat-accent: var(--amx-red-400); --stat-tint: var(--tint-danger-soft-15); }
+
+/* ── Inner parts: icon badge, text body, value, label, hint, extra ──────
+   StatCard.tsx has always used these classes; they were missing from the stylesheet, so the
+   text rendered unstyled. Conservative sizing: value large and bold, label muted and small,
+   hint smaller still. The badge is a rounded tinted square from the variant's tint/accent. */
+
+.iconBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: var(--stat-tint, var(--border-white-10));
+  color: var(--stat-accent, var(--amx-slate-400));
+}
+
+.row .iconBadge {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.45rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--amx-slate-100);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--amx-slate-400);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--amx-slate-500);
+  overflow-wrap: anywhere;
+}
+
+.extra {
+  margin-top: 0.4rem;
+}
+
+/* vertical rows read label first, then the value, at a smaller size */
+.row .body {
+  flex: 1;
+  gap: 0.05rem;
+}
+
+.row .value {
+  font-size: 1rem;
+}
+
+/* compact chips: value over label, tight */
+.chip .value {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.chip .label {
+  font-size: 0.68rem;
+}

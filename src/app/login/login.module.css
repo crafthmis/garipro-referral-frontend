@@ -1,0 +1,129 @@
+/* ── Full-viewport centred layout ────────────────────────────────────────────── */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(ellipse at top left,
+      var(--tint-accent-14) 0%,
+      var(--tint-accent-600-09) 25%,
+      var(--tint-accent-900-50) 50%,
+      var(--surface-ground-100) 100%
+    ),
+    radial-gradient(ellipse at bottom right,
+      var(--tint-accent-12) 0%,
+      var(--tint-accent-600-08) 25%,
+      var(--tint-accent-900-50) 50%,
+      var(--surface-ground-100) 100%
+    );
+  color: var(--amx-slate-200);
+}
+
+/* ── Brand mark above the card ───────────────────────────────────────────────── */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.logoCircle {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  background: var(--amx-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+  box-shadow: 0 4px 20px var(--shadow-black-35);
+}
+
+.logoInitials {
+  font-size: 1.75rem;
+  color: var(--amx-emerald-800);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.brandName {
+  font-size: 1.625rem;
+  color: var(--amx-slate-100);
+  margin: 0;
+  line-height: 1;
+}
+
+.brandTagline {
+  font-size: 0.8125rem;
+  color: var(--amx-slate-500);
+  margin: 0;
+}
+
+/* ── Login card ──────────────────────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface-raised-75);
+  border: 1px solid var(--border-white-07);
+  border-radius: 1rem;
+  padding: 2rem 2rem 1.75rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px var(--shadow-black-35);
+}
+
+/* A wait the user has to sit out (rate limit, lockout): orange, shown once, stays until the next attempt. */
+.waitBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--color-warning) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-warning) 12%, transparent);
+  color: var(--amx-slate-100);
+  font-size: var(--font-size-sm);
+}
+
+.waitIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-warning) 25%, transparent);
+  color: var(--color-warning);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.waitText {
+  margin: 0;
+}
+
+/* ── Form helpers ────────────────────────────────────────────────────────────── */
+.errorText {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--color-text-violation);
+  font-size: var(--font-size-sm);
+}
+
+.submitSpacing {
+  margin-top: 1rem;
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  color: var(--amx-slate-500);
+  font-size: 0.8125rem;
+  text-align: center;
+}
