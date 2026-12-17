@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Building2, ClipboardCheck, FileText, ShieldCheck, User } from 'lucide-react';
 import { instructorErrorCode, instructorErrorMessage, instructorFieldErrors } from '@/api/instructorErrors';
 import { submitApplication } from '@/api/instructorService';
-import { referralErrorCode, referralErrorMessage } from '@/api/referralErrors';
+import { referralErrorCode, referralErrorMessage, referralRetryAfter } from '@/api/referralErrors';
 import { verifyReferral } from '@/api/referralService';
 import { getSchool } from '@/api/schoolService';
 import { WizardShell, useWizardSteps } from '@/components/common/Wizard';
@@ -146,6 +146,10 @@ const ApplyWizard: React.FC<ApplyWizardProps> = ({ lists, token }) => {
         setDeadLink({ title: 'This invitation cannot be used', message });
       } else if (code === 'referral_locked') {
         setDeadLink({ title: 'This invitation is locked', message });
+      } else if (code === 'rate_limited') {
+        // A throttled check never counted as a wrong try, so the tries left stay as they were.
+        const wait = referralRetryAfter(err);
+        setFormError(wait ? `Too many tries from this connection. Wait ${wait} ${wait === 1 ? 'second' : 'seconds'} and try again.` : message);
       } else {
         setFormError(message);
       }

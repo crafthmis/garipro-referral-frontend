@@ -5,6 +5,7 @@ import {
   referralErrorCode,
   referralErrorMessage,
   referralFieldErrors,
+  referralRetryAfter,
 } from '../referralErrors.ts';
 
 const apiError = (status, code, message = code, data) => {
@@ -41,6 +42,7 @@ test('each named code gets its plain wording', () => {
   const cases = {
     link_invalid: /not valid/,
     referral_locked: /locked/,
+    rate_limited: /Too many tries/,
     referral_required: /expired/,
     already_instructor: /already an instructor/,
     referral_limit: /20 open/,
@@ -80,4 +82,15 @@ test('network, offline, server and unknown failures', () => {
   assert.match(referralErrorMessage(apiError(500, 'boom'), 'f'), /error 500/);
   assert.equal(referralErrorMessage(apiError(400, 'weird', 'Something odd'), 'f'), 'Something odd');
   assert.equal(referralErrorMessage('not an error', 'fallback'), 'fallback');
+});
+
+test('retry_after_seconds is read from a rate_limited answer, else the Retry-After header', () => {
+  const body = apiError(429, 'rate_limited', 'rate_limited', { retry_after_seconds: 42 });
+  assert.equal(referralRetryAfter(body), 42);
+  const header = apiError(429, 'rate_limited');
+  header.retryAfterSeconds = 7;
+  assert.equal(referralRetryAfter(header), 7);
+  assert.equal(referralRetryAfter(apiError(429, 'rate_limited')), null);
+  assert.equal(referralRetryAfter(apiError(429, 'rate_limited', 'm', { retry_after_seconds: 0 })), null);
+  assert.equal(referralRetryAfter(new Error('plain')), null);
 });

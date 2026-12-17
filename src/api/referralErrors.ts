@@ -13,6 +13,7 @@ const LEAD_IN: Record<string, string> = {
   link_invalid: 'This invitation link is not valid. It may have expired, been used or been withdrawn. Ask for a new one.',
   referral_mismatch: 'Those details do not match this invitation. Check them and try again.',
   referral_locked: 'This invitation is locked after too many wrong tries. Ask for a new one.',
+  rate_limited: 'Too many tries from this connection. Wait a moment and try again.',
   referral_required: 'Your confirmation has expired. Confirm that it is you again to continue.',
   already_instructor: 'That person is already an instructor, so no invitation is needed.',
   referral_limit: 'You already have 20 open invitations. Wait for some to be used or to expire.',
@@ -57,6 +58,13 @@ export const referralFieldErrors = (error: unknown): FieldError[] => {
 export const referralAttemptsLeft = (error: unknown): number | null => {
   const left = _dataOf(error)?.attempts_left;
   return typeof left === 'number' && Number.isFinite(left) && left >= 0 ? left : null;
+};
+
+/** The seconds to wait of a 429 rate_limited (data.retry_after_seconds, else the Retry-After header), or null when the answer carries none. */
+export const referralRetryAfter = (error: unknown): number | null => {
+  const fromData = _dataOf(error)?.retry_after_seconds;
+  const wait = typeof fromData === 'number' ? fromData : _asApiError(error)?.retryAfterSeconds;
+  return typeof wait === 'number' && Number.isFinite(wait) && wait > 0 ? Math.ceil(wait) : null;
 };
 
 /** The message without the "code — " prefix the API client puts in front of the backend's text. */
