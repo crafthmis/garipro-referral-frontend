@@ -17,3 +17,7 @@ export const getIdentificationTypes = (): Promise<IdentificationType[]> =>
 /** Public: the uploads an application asks for (mandatory, formats and size per type). */
 export const getApplicationDocumentTypes = (): Promise<ApplicationDocumentType[]> =>
   apiRequest<ApplicationDocumentType[]>('/api/lov/application_documents', {}, false);
+
+/** Public: the licence categories a student can buy (code a, a_taxi, b1, b2, c and the label to show). */
+export const getLicenceCategories = (): Promise<Array<LovValue<Record<string, never>>>> =>
+  getLovValues<Record<string, never>>('licence_categories');

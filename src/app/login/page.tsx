@@ -163,9 +163,13 @@ const LoginPage = () => {
         )}
       </div>
       <p className={styles.applyLine}>
-        Sign-up is by invitation only.{' '}
+        Instructor sign-up is by invitation only.{' '}
         <NavigationLink href="/apply" className={styles.applyLink}>
           How to join as an instructor
+        </NavigationLink>
+        {' · '}
+        <NavigationLink href="/register" className={styles.applyLink}>
+          Create a student account
         </NavigationLink>
       </p>
     </div>

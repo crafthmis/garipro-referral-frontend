@@ -1,4 +1,4 @@
-import { BookOpen, Building2, ClipboardList, CreditCard, FileQuestion, FileText, GraduationCap, LayoutDashboard, Mail, TriangleAlert, UserPlus, Users, type LucideIcon } from 'lucide-react';
+import { BookOpen, Building2, ClipboardList, CreditCard, FileQuestion, FileText, GraduationCap, LayoutDashboard, Mail, Receipt, ShoppingBag, TriangleAlert, UserPlus, Users, type LucideIcon } from 'lucide-react';
 import siteConfig from '@/config/siteConfig';
 import type { Role } from '@/types/auth';
 import { holdsAnyPermission } from '@/utils/permissions';
@@ -25,6 +25,7 @@ export const ROLE_LABEL: Record<AppRole, string> = {
 export const MENU_BY_ROLE: Record<AppRole, MenuItem[]> = {
   student: [
     { label: 'My courses', href: '/student', icon: BookOpen },
+    { label: 'Buy a category', href: '/student/courses', icon: ShoppingBag },
     { label: 'Practice tests', href: '/student/tests', icon: ClipboardList },
     { label: 'Payments', href: '/student/payments', icon: CreditCard },
   ],
@@ -98,6 +99,7 @@ export const PERMISSION_MENU: PermissionMenuItem[] = [
     anyOf: ['referrals.read_all', 'referrals.read_own'],
     hrefs: { instructor: '/instructor/referrals', content_creator: '/content-creator/referrals', admin: '/admin/referrals' },
   },
+  { label: 'Purchases', icon: Receipt, anyOf: ['purchases.read_all'], hrefs: { admin: '/admin/purchases' } },
   { label: 'Users', icon: Users, anyOf: ['staff_users.create'], hrefs: { admin: '/admin/users' } },
   { label: 'My school', icon: Building2, anyOf: ['instructors.read_own'], hrefs: { instructor: '/instructor/school' } },
 ];

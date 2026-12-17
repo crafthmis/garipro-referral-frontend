@@ -26,6 +26,9 @@ const siteConfig = {
     error: process.env.NEXT_PUBLIC_THEME_ERROR || '#ef4444',
   },
 
+  /** The price shown to a student, in whole shillings, VAT included. Display only: the server always charges its own price. */
+  studentPriceKes: Number(process.env.NEXT_PUBLIC_STUDENT_PRICE_KES) > 0 ? Number(process.env.NEXT_PUBLIC_STUDENT_PRICE_KES) : 1000,
+
   /** Where each role lands after signing in. */
   roleHomePaths: {
     student: '/student',
@@ -36,7 +39,7 @@ const siteConfig = {
 };
 
 /** Pages anyone can open, signed in or not. */
-export const PUBLIC_PATHS: readonly string[] = ['/login', '/apply'];
+export const PUBLIC_PATHS: readonly string[] = ['/login', '/apply', '/register'];
 
 export const isPublicPath = (pathname: string): boolean => PUBLIC_PATHS.includes(pathname);
 

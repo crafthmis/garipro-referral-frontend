@@ -1,6 +1,6 @@
 // Shapes of the lists of values in docs/instructor_api.md (GET /api/lov/:type), snake_case as the backend sends them.
 
-export type LovTypeName = 'identification_documents' | 'application_documents' | 'counties';
+export type LovTypeName = 'identification_documents' | 'application_documents' | 'counties' | 'licence_categories';
 
 export interface LovValue<M> {
   lov_id: number;
