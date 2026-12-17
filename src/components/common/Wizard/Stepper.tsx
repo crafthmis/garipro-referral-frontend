@@ -48,7 +48,7 @@ export default function Stepper({
 
         return (
           <div key={step.number} className={styles.stepWrapper}>
-            <div className={orientation === 'vertical' ? styles.stepRow : styles.stepColumn}>
+            <div className={orientation === 'vertical' ? styles.stepRow : styles.stepColumn} aria-current={isActive ? 'step' : undefined}>
               <div
                 className={[
                   styles.circle,

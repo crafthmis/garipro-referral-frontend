@@ -18,7 +18,7 @@ import { useToast } from '@/contexts/ToastContext';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useDebounce } from '@/hooks/useDebounce';
 import { formatDateTime } from '@/utils/format';
-import type { Referral, ReferralStatus } from '@/types/referral';
+import type { Referral, ReferralList, ReferralStatus } from '@/types/referral';
 import styles from './ReferralsList.module.css';
 
 const PAGE_SIZE = 25;
@@ -49,7 +49,7 @@ const STATUS_TONE: Record<ReferralStatus, RibbonTone> = {
  */
 const ReferralsList = () => {
   const toast = useToast();
-  const { hasPermission } = useAuth();
+  const { hasPermission, permissionsReady } = useAuth();
   const isStaffView = hasPermission('referrals.read_all');
   const canCreate = hasPermission('referrals.create');
   const canRevoke = hasPermission('referrals.revoke');
@@ -61,9 +61,10 @@ const ReferralsList = () => {
   const [revoking, setRevoking] = useState<Referral | null>(null);
   const [isRevoking, setIsRevoking] = useState(false);
   const list = useAsyncData(() => {
+    if (!permissionsReady) return Promise.resolve<ReferralList>({ items: [], total: 0, limit: PAGE_SIZE, offset: 0 });
     const params = { status: status === 'all' ? undefined : status, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE };
     return isStaffView ? listStaffReferrals({ ...params, q: query || undefined }) : listMyReferrals(params);
-  }, [isStaffView, status, query, page]);
+  }, [permissionsReady, isStaffView, status, query, page]);
 
   const handleRevoke = async () => {
     if (!revoking) return;
@@ -162,7 +163,7 @@ const ReferralsList = () => {
           columns={columns}
           data={list.data?.items ?? []}
           rowKey={(r) => r.referral_id}
-          isLoading={list.isLoading}
+          isLoading={list.isLoading || !permissionsReady}
           emptyMessage="No referrals in this list."
           caption="Referrals"
           pagination={{ currentPage: page, totalItems: list.data?.total ?? 0, itemsPerPage: PAGE_SIZE, onPageChange: setPage }}

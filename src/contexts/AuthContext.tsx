@@ -27,6 +27,8 @@ interface AuthContextType {
   permissions: string[];
   /** True when the user holds the permission (false until the list has loaded). */
   hasPermission: (permission: string) => boolean;
+  /** True once the permission list of the signed-in user has loaded, or failed to load (then it stays empty). */
+  permissionsReady: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -60,6 +62,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     () => (userId !== null && loadedPermissions?.userId === userId ? loadedPermissions.list : []),
     [userId, loadedPermissions],
   );
+  const permissionsReady = userId !== null && loadedPermissions?.userId === userId;
 
   useEffect(() => {
     if (userId === null) return;
@@ -70,6 +73,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       })
       .catch((error) => {
         console.error('[AuthContext] Loading the permissions failed:', error);
+        if (!cancelled) setLoadedPermissions({ userId, list: [] });
       });
     return () => {
       cancelled = true;
@@ -120,8 +124,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       hasRole,
       permissions,
       hasPermission,
+      permissionsReady,
     }),
-    [user, isLoading, sendOtp, signInWithCode, logout, hasRole, permissions, hasPermission],
+    [user, isLoading, sendOtp, signInWithCode, logout, hasRole, permissions, hasPermission, permissionsReady],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
