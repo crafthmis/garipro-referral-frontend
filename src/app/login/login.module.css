@@ -127,3 +127,14 @@
   font-size: 0.8125rem;
   text-align: center;
 }
+
+.applyLine {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--amx-slate-400);
+  font-size: var(--font-size-sm);
+}
+
+.applyLink {
+  color: var(--amx-emerald-300);
+}

@@ -139,8 +139,10 @@ export async function apiRequest<T>(
   authenticated = true,
   config: ApiRequestConfig = {},
 ): Promise<T> {
+  // A FormData body carries its own multipart boundary: the browser sets Content-Type, so none is set here.
+  const isForm = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
+    ...(isForm ? {} : { 'Content-Type': 'application/json' }),
     ...(options.headers as Record<string, string> | undefined),
   };
 

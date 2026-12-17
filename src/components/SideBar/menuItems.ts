@@ -1,6 +1,7 @@
-import { BookOpen, ClipboardList, CreditCard, FileQuestion, LayoutDashboard, Mail, TriangleAlert, Users, type LucideIcon } from 'lucide-react';
+import { BookOpen, Building2, ClipboardList, CreditCard, FileQuestion, FileText, GraduationCap, LayoutDashboard, Mail, TriangleAlert, UserPlus, Users, type LucideIcon } from 'lucide-react';
 import siteConfig from '@/config/siteConfig';
 import type { Role } from '@/types/auth';
+import { holdsAnyPermission } from '@/utils/permissions';
 import { isRole } from '@/types/auth';
 
 export type AppRole = Role;
@@ -30,6 +31,7 @@ export const MENU_BY_ROLE: Record<AppRole, MenuItem[]> = {
   instructor: [
     { label: 'Dashboard', href: '/instructor', icon: LayoutDashboard },
     { label: 'Invites', href: '/instructor/invites', icon: Mail },
+    { label: 'My school', href: '/instructor/school', icon: Building2 },
   ],
   content_creator: [
     { label: 'Questions', href: '/content-creator', icon: FileQuestion },
@@ -38,9 +40,15 @@ export const MENU_BY_ROLE: Record<AppRole, MenuItem[]> = {
   admin: [
     { label: 'Payments', href: '/admin', icon: CreditCard },
     { label: 'Stuck payments', href: '/admin/stuck-payments', icon: TriangleAlert },
+    { label: 'Schools', href: '/admin/schools', icon: Building2 },
     { label: 'Users', href: '/admin/users', icon: Users },
   ],
 };
+
+/** The list page of a staff section for a role (/admin/applications, /content-creator/applications); the root when there is no role. */
+export function staffListPath(role: AppRole | null, section: 'applications' | 'instructors' | 'schools'): string {
+  return role ? `${ROLE_HOME[role]}/${section}` : '/';
+}
 
 /** Narrows a role string from the backend to one the app has a menu for. */
 export function toAppRole(role: string | undefined | null): AppRole | null {
@@ -53,4 +61,55 @@ export function roleForPath(pathname: string): AppRole | null {
   const first = pathname.split('/')[1];
   const entry = (Object.entries(ROLE_HOME) as Array<[AppRole, string]>).find(([, home]) => home === `/${first}`);
   return entry ? entry[0] : null;
+}
+
+interface PermissionMenuItem {
+  label: string;
+  icon: LucideIcon;
+  /** The item shows when the user holds at least one of these permissions. */
+  anyOf: string[];
+  /** Where the page lives for each role that has one (the staff pages exist under both prefixes). */
+  hrefs: Partial<Record<AppRole, string>>;
+}
+
+/** Items shown by permission, in addition to the role's own items. */
+export const PERMISSION_MENU: PermissionMenuItem[] = [
+  {
+    label: 'Applications',
+    icon: FileText,
+    anyOf: ['applications.read'],
+    hrefs: { content_creator: '/content-creator/applications', admin: '/admin/applications' },
+  },
+  {
+    label: 'Instructors',
+    icon: GraduationCap,
+    anyOf: ['instructors.read'],
+    hrefs: { content_creator: '/content-creator/instructors', admin: '/admin/instructors' },
+  },
+  {
+    label: 'Schools',
+    icon: Building2,
+    anyOf: ['schools.verify', 'schools.edit'],
+    hrefs: { content_creator: '/content-creator/schools', admin: '/admin/schools' },
+  },
+  {
+    label: 'Referrals',
+    icon: UserPlus,
+    anyOf: ['referrals.read_all', 'referrals.read_own'],
+    hrefs: { instructor: '/instructor/referrals', content_creator: '/content-creator/referrals', admin: '/admin/referrals' },
+  },
+  { label: 'Users', icon: Users, anyOf: ['staff_users.create'], hrefs: { admin: '/admin/users' } },
+  { label: 'My school', icon: Building2, anyOf: ['instructors.read_own'], hrefs: { instructor: '/instructor/school' } },
+];
+
+/** The menu of a role: its own items plus the permission items the user holds, without the same page twice. */
+export function menuFor(role: AppRole, permissions: readonly string[]): MenuItem[] {
+  const items = [...MENU_BY_ROLE[role]];
+  for (const entry of PERMISSION_MENU) {
+    const href = entry.hrefs[role];
+    if (!href || !holdsAnyPermission(permissions, entry.anyOf)) continue;
+    if (items.some((item) => item.href === href)) continue;
+    items.push({ label: entry.label, href, icon: entry.icon });
+  }
+  return items;
 }

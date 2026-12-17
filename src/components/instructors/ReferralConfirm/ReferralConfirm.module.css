@@ -1,0 +1,17 @@
+.confirm {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  color: var(--amx-slate-100);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.hint {
+  margin: 0;
+  color: var(--amx-slate-400);
+  font-size: var(--font-size-sm);
+}

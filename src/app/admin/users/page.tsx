@@ -1,5 +1,5 @@
-import ComingSoon from '@/components/ComingSoon';
+import StaffUsers from '@/components/instructors/StaffUsers';
 
 export default function AdminUsersPage() {
-  return <ComingSoon title="Users" description="User management is coming soon." />;
+  return <StaffUsers />;
 }

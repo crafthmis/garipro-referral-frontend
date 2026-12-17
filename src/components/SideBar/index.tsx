@@ -6,7 +6,7 @@ import { LogOut } from 'lucide-react';
 import localFont from 'next/font/local';
 import Button from '@/components/common/Form/Button';
 import NavigationLink from '@/components/NavigationLink';
-import { MENU_BY_ROLE, ROLE_HOME, ROLE_LABEL, toAppRole } from '@/components/SideBar/menuItems';
+import { menuFor, ROLE_HOME, ROLE_LABEL, toAppRole } from '@/components/SideBar/menuItems';
 import siteConfig from '@/config/siteConfig';
 import { useAuth } from '@/contexts/AuthContext';
 import styles from './SideBar.module.css';
@@ -19,13 +19,13 @@ interface SideBarProps {
 }
 
 const SideBar: React.FC<SideBarProps> = ({ isOpen, onClose }) => {
-  const { user, logout } = useAuth();
+  const { user, logout, permissions } = useAuth();
   const pathname = usePathname();
   const role = toAppRole(user?.role);
 
   if (!role) return null;
 
-  const items = MENU_BY_ROLE[role];
+  const items = menuFor(role, permissions);
   const home = ROLE_HOME[role];
 
   // The role's home also matches its sub-pages, so the longest matching entry wins.

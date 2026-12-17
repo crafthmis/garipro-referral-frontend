@@ -27,7 +27,8 @@ const ClientLayout: React.FC<ClientLayoutProps> = ({ children }) => {
   }, []);
 
   const showSplash = hasMounted && appIsLoading;
-  const showChrome = hasMounted && isAuthenticated && pathname !== '/login';
+  // The sign-in and sign-up pages have no side menu.
+  const showChrome = hasMounted && isAuthenticated && pathname !== '/login' && pathname !== '/apply';
 
   return (
     <div className={`${styles.shell} ${showSplash ? styles.shellHidden : ''}`}>

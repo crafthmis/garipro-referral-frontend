@@ -3,8 +3,10 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import * as authService from '@/api/authService';
+import { getMyPermissions } from '@/api/permissionService';
 import { useLoading } from '@/contexts/LoadingContext';
 import { getRoleHomePath } from '@/config/siteConfig';
+import { holdsPermission } from '@/utils/permissions';
 import type { AuthFailure } from '@/api/authErrors';
 import type { Role, User } from '@/types/auth';
 
@@ -21,6 +23,10 @@ interface AuthContextType {
   logout: () => Promise<void>;
   /** True when the signed-in user holds one of the roles (no roles given = any signed-in user). */
   hasRole: (roles?: Role[]) => boolean;
+  /** The permission words the signed-in user holds; empty until loaded and when signed out. */
+  permissions: string[];
+  /** True when the user holds the permission (false until the list has loaded). */
+  hasPermission: (permission: string) => boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -46,6 +52,31 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     setIsLoading(false);
     setAppLoading(false);
   }, [setAppLoading]);
+
+  // The list belongs to the user it was loaded for, so a sign-out or another user reads as empty without a reset.
+  const userId = user?.id ?? null;
+  const [loadedPermissions, setLoadedPermissions] = useState<{ userId: string; list: string[] } | null>(null);
+  const permissions = useMemo(
+    () => (userId !== null && loadedPermissions?.userId === userId ? loadedPermissions.list : []),
+    [userId, loadedPermissions],
+  );
+
+  useEffect(() => {
+    if (userId === null) return;
+    let cancelled = false;
+    getMyPermissions()
+      .then((result) => {
+        if (!cancelled) setLoadedPermissions({ userId, list: result.permissions });
+      })
+      .catch((error) => {
+        console.error('[AuthContext] Loading the permissions failed:', error);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  const hasPermission = useCallback((permission: string) => holdsPermission(permissions, permission), [permissions]);
 
   const sendOtp = useCallback((identifier: string) => authService.sendOtp(identifier), []);
 
@@ -87,8 +118,10 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       signInWithCode,
       logout,
       hasRole,
+      permissions,
+      hasPermission,
     }),
-    [user, isLoading, sendOtp, signInWithCode, logout, hasRole],
+    [user, isLoading, sendOtp, signInWithCode, logout, hasRole, permissions, hasPermission],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

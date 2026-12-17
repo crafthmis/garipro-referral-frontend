@@ -17,6 +17,9 @@ import type { AttemptResult } from '@/types/attempt';
 import type { Test, TestItem } from '@/types/test';
 import styles from './TestRunner.module.css';
 
+/** The page a test belongs to, shown between Home and the test title. */
+const TESTS_TRAIL = [{ label: 'Practice tests', href: '/student/tests' }];
+
 interface RunnerStart {
   test: Test;
   attemptId: number;
@@ -97,7 +100,7 @@ const TestRunner = () => {
 
   if (result) {
     return (
-      <PageShell title={result.test_title} subtitle={`Attempt ${result.attempt_no}`} actions={backLink}>
+      <PageShell trail={TESTS_TRAIL} title={result.test_title} subtitle={`Attempt ${result.attempt_no}`} actions={backLink}>
         <Panel title="Your result">
           <p className={styles.score}>
             {result.total_score ?? 0} / {result.total_questions ?? 0}
@@ -118,7 +121,7 @@ const TestRunner = () => {
 
   if (isLoading) {
     return (
-      <PageShell title="Loading test">
+      <PageShell trail={TESTS_TRAIL} title="Loading test">
         <Panel>
           <p className={styles.progress}>Opening the test...</p>
         </Panel>
@@ -128,7 +131,7 @@ const TestRunner = () => {
 
   if (error || !data) {
     return (
-      <PageShell title="Test" actions={backLink}>
+      <PageShell trail={TESTS_TRAIL} title="Test" actions={backLink}>
         <Panel>
           <Notice tone="error">{questionErrorMessage(error, 'This test could not be opened.')}</Notice>
         </Panel>
@@ -140,7 +143,7 @@ const TestRunner = () => {
 
   if (!question) {
     return (
-      <PageShell title={data.test.title}>
+      <PageShell trail={TESTS_TRAIL} title={data.test.title}>
         <Panel>
           <p className={styles.progress}>Every question is answered.</p>
           {saveError && <Notice tone="error">{saveError}</Notice>}
@@ -153,7 +156,7 @@ const TestRunner = () => {
   }
 
   return (
-    <PageShell title={data.test.title} subtitle={data.test.description}>
+    <PageShell trail={TESTS_TRAIL} title={data.test.title} subtitle={data.test.description}>
       <Panel>
         <div className={styles.question}>
           <p className={styles.progress}>

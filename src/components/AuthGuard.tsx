@@ -4,6 +4,7 @@ import React, { ReactNode, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import NotFound from '@/components/common/NotFound/NotFound';
 import { roleForPath, ROLE_HOME, toAppRole } from '@/components/SideBar/menuItems';
+import { isPublicPath } from '@/config/siteConfig';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLoading } from '@/contexts/LoadingContext';
 
@@ -11,7 +12,7 @@ interface AuthGuardProps {
   children: ReactNode;
 }
 
-/** Sends a signed-out visitor to /login, a signed-in one away from it, and refuses another role's area. */
+/** Sends a signed-out visitor to /login (public pages excepted: /apply is open signed in or out), a signed-in one away from it, and refuses another role's area. */
 const AuthGuard = ({ children }: AuthGuardProps) => {
   const { isAuthenticated, isLoading, user } = useAuth();
   const { setAppLoading } = useLoading();
@@ -21,7 +22,7 @@ const AuthGuard = ({ children }: AuthGuardProps) => {
 
   useEffect(() => {
     if (isLoading) return;
-    if (!isAuthenticated && pathname !== '/login') {
+    if (!isAuthenticated && !isPublicPath(pathname)) {
       router.replace('/login');
     } else if (isAuthenticated && pathname === '/login') {
       router.replace(role ? ROLE_HOME[role] : '/');
@@ -35,7 +36,7 @@ const AuthGuard = ({ children }: AuthGuardProps) => {
   if (isLoading) return null;
 
   if (!isAuthenticated) {
-    return pathname === '/login' ? <>{children}</> : null;
+    return isPublicPath(pathname) ? <>{children}</> : null;
   }
 
   const area = roleForPath(pathname);

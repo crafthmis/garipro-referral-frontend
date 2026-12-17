@@ -1,0 +1,10 @@
+.body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.text {
+  margin: 0;
+  color: var(--amx-slate-200);
+  font-size: var(--font-size-sm);
+}

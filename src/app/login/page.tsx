@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import localFont from 'next/font/local';
 import { formatWait } from '@/api/authErrors';
+import NavigationLink from '@/components/NavigationLink';
 import siteConfig from '@/config/siteConfig';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -161,6 +162,12 @@ const LoginPage = () => {
           />
         )}
       </div>
+      <p className={styles.applyLine}>
+        Sign-up is by invitation only.{' '}
+        <NavigationLink href="/apply" className={styles.applyLink}>
+          How to join as an instructor
+        </NavigationLink>
+      </p>
     </div>
   );
 };

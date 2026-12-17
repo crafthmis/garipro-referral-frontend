@@ -1,0 +1,159 @@
+.stepper {
+  display: flex;
+}
+
+.horizontal {
+  align-items: center;
+  gap: 0;
+}
+
+.vertical {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.stepWrapper {
+  display: flex;
+}
+
+.vertical .stepWrapper {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.horizontal .stepWrapper {
+  align-items: flex-start;
+  gap: 0;
+}
+
+.stepRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stepColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.circle {
+  width: var(--stepper-circle-size, 40px);
+  height: var(--stepper-circle-size, 40px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--amx-slate-800);
+  color: var(--amx-slate-500);
+  border: 2px solid var(--amx-slate-700);
+  transition: background-color var(--transition-base), color var(--transition-base),
+    border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.circleActive {
+  background-color: var(--tint-highlight-15);
+  color: var(--color-highlight-strong);
+  border-color: var(--color-highlight-strong);
+  box-shadow: 0 0 0 3px var(--tint-highlight-25);
+}
+
+.horizontal .circleActive {
+  transform: scale(1.08);
+}
+
+.circleCompleted {
+  background-color: var(--tint-accent-15);
+  color: var(--amx-emerald-300);
+  border-color: var(--amx-emerald-600);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--amx-slate-600);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.labelEyebrow {
+  font-size: 0.5625rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1;
+}
+
+.labelActive {
+  color: var(--color-highlight);
+}
+
+.labelCompleted {
+  color: var(--amx-emerald-600);
+}
+
+.connector {
+  background-color: var(--amx-slate-700);
+  transition: background-color var(--transition-base);
+  flex-shrink: 0;
+}
+
+.vertical .connector {
+  width: 2px;
+  height: 1.5rem;
+  margin-left: calc(var(--stepper-circle-size, 40px) / 2 - 1px);
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.horizontal .connector {
+  width: 3rem;
+  height: 2px;
+  margin-top: calc(var(--stepper-circle-size, 40px) / 2 - 1px);
+}
+
+.connectorDone {
+  background-color: var(--amx-emerald-600);
+}
+
+/* variant="numbered": numbered circles, strong-gold current step, emerald once done. */
+.numbered .circle { border-width: 1px; }
+.stepNumber { font-size: 0.8125rem; font-weight: var(--font-weight-bold); line-height: 1; }
+.numbered .circleActive {
+  background-color: var(--amx-gold-500);
+  color: var(--amx-slate-900);
+  border-color: var(--amx-gold-500);
+  box-shadow: 0 0 0 3px var(--tint-highlight-25);
+  transform: none;
+}
+.numbered .labelActive { color: var(--amx-gold-300); }
+
+/* Phones: only the circles show, plus the label of the current step; the connectors shrink so five steps fit 360px. */
+@media (max-width: 639px) {
+  .horizontal .label {
+    display: none;
+  }
+
+  .horizontal .stepColumn {
+    position: relative;
+  }
+
+  .horizontal .labelActive {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-top: var(--space-1);
+    transform: translateX(-50%);
+  }
+
+  .horizontal .connector {
+    width: var(--space-4);
+  }
+}

@@ -1,0 +1,199 @@
+/* Full-width gradient header band — mirrors BaseTestListHeader */
+.header {
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--tint-accent-02) 0%,
+    var(--tint-accent-10) 5%,
+    transparent 90%,
+    var(--tint-accent-02) 100%
+  );
+  border-bottom: 1px solid rgba(20, 129, 93, 0.2); /* pending Stage-0 extension: single/rare use, no token yet -- see docs/design-tokens.md */
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Inner content — max-width container, left-aligned */
+.wrapper {
+  max-width: 80rem;
+  margin: 0;
+  padding: 1rem 1.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+/* Trail/title/description as one flex item. flex:1 1 0% means it still
+   claims the full row when alone -- a caller that never passes `trailing`
+   sees no difference. min-width is a floor, not 0: without one, this column
+   would shrink indefinitely instead of ever letting `trailing` wrap to its
+   own line, collapsing the title/trail into per-word-wrapped text instead.
+
+   24rem (not just "big enough to stop per-word wrapping") is sized to keep
+   a typical attempt-review trail -- e.g. "Dashboard > Practice tests >
+   Practice Exam > Attempts" -- on one line; measured ~363px needed for that
+   trail, so 24rem/384px leaves some headroom. Below that, `trailing` (the
+   score/marks/actions row) is pushed to its own row sooner rather than
+   squeezing the trail into a 2-line wrap -- deliberate, confirmed tradeoff:
+   this also moves common 1280/1300px laptop widths to the stacked layout,
+   not just narrow/tablet ones, once the app's persistent sidebar nav is
+   open and eating ~280px of content width. */
+.textGroup {
+  min-width: min(24rem, 100%);
+  flex: 1 1 0%;
+}
+
+.trail {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-support);
+  text-decoration: none;
+  padding: 0.1rem 0.4rem;
+  margin: -0.1rem -0.4rem;
+  border-radius: var(--radius-control-xs);
+  transition: color var(--transition-ui) var(--ease-out), background var(--transition-ui) var(--ease-out), transform var(--transition-ui) var(--ease-out);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: color-mix(in srgb, var(--color-support) 80%, white);
+    background: var(--tint-support-12);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.link:active {
+  transform: scale(var(--press-scale));
+  filter: brightness(0.92);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-support);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+
+  .link:active {
+    transform: none;
+  }
+}
+
+.homeIcon {
+  flex-shrink: 0;
+}
+
+.separator {
+  color: var(--amx-slate-600);
+  flex-shrink: 0;
+}
+
+.current {
+  color: var(--amx-slate-400);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* A level in the trail that has no page to link to. Reads as inactive, and
+   deliberately dimmer than .current so it can't be mistaken for where you
+   are. */
+.inactive {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--amx-slate-600);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--amx-slate-100);
+  margin: 0.35rem 0 0.2rem;
+  line-height: 1.3;
+}
+
+.description {
+  font-size: 0.8125rem;
+  color: var(--amx-slate-400);
+  margin: 0;
+}
+
+/* ── Compact variant — tight trail-then-title stack, no background of its own ── */
+
+.compactHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.compactTrail {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.compactTitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--amx-slate-100);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The app layout's fixed menu button (top-left, ~56px wide) sits over the
+   start of the header below the desktop breakpoint; clear it. The floating
+   account button sits over the top-right on every width, so the right edge is
+   cleared too -- otherwise a trailing action would sit under it. */
+@media (min-width: 1024px) {
+  .wrapper {
+    /* The notification bell sits beside the account button, so the top-right needs ~7.5rem, not 5rem. */
+    padding-right: 7.5rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .wrapper {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}

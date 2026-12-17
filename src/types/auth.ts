@@ -35,6 +35,12 @@ export interface AuthTokenResponse {
   user: BackendUser;
 }
 
+/** GET /api/auth/permissions. */
+export interface MyPermissions {
+  role: string;
+  permissions: string[];
+}
+
 export interface SendOtpRequest {
   identifier: string;
 }

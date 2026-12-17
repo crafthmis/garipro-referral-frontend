@@ -1,0 +1,89 @@
+.picker {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-white-07);
+  border-radius: var(--radius-control);
+}
+
+.schoolText {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.125rem;
+  text-align: start;
+}
+
+.schoolName {
+  color: var(--amx-slate-100);
+  font-weight: 600;
+}
+
+.schoolPlace {
+  color: var(--amx-slate-400);
+  font-size: var(--font-size-sm);
+}
+
+.hint {
+  margin: 0;
+  color: var(--amx-slate-400);
+  font-size: var(--font-size-sm);
+}
+
+.results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.result {
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--surface-raised-80);
+  border: 1px solid var(--border-white-07);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.result:hover:not(:disabled) {
+  border-color: var(--border-white-20);
+}
+
+.proposal {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dialogBody {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.more {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.moreSummary {
+  color: var(--amx-slate-300);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.moreBody {
+  display: grid;
+  margin-top: 0.5rem;
+  gap: 0.75rem;
+}

@@ -35,6 +35,11 @@ const siteConfig = {
   } satisfies Record<Role, string>,
 };
 
+/** Pages anyone can open, signed in or not. */
+export const PUBLIC_PATHS: readonly string[] = ['/login', '/apply'];
+
+export const isPublicPath = (pathname: string): boolean => PUBLIC_PATHS.includes(pathname);
+
 export const getRoleHomePath = (role: Role | undefined): string => (role ? siteConfig.roleHomePaths[role] : '/');
 
 export default siteConfig;

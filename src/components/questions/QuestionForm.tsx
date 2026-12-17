@@ -88,6 +88,7 @@ const QuestionForm = () => {
 
   return (
     <PageShell
+      trail={[{ label: 'Questions', href: '/content-creator' }]}
       title="New question"
       subtitle="It is saved as a draft until you publish it."
       actions={<ActionButton action="close" href="/content-creator">Back to questions</ActionButton>}

@@ -1,0 +1,62 @@
+.stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.details {
+  display: grid;
+  margin: 0;
+  gap: 0.75rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .details {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.term {
+  margin: 0;
+  color: var(--amx-slate-500);
+  font-size: 0.8125rem;
+}
+
+.value {
+  margin: 0.125rem 0 0;
+  color: var(--amx-slate-100);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+  list-style: none;
+  color: var(--amx-slate-200);
+  font-size: var(--font-size-sm);
+}
+
+.fileRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.muted {
+  margin: 0;
+  color: var(--amx-slate-400);
+  font-size: var(--font-size-sm);
+}
