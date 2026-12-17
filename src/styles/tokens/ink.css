@@ -1,0 +1,15 @@
+/* ── Semantic text-colour ramp ─────────────────────────────────────────────
+   Each token aliases the --amx-slate-* primitive already carrying that role
+   across the codebase (counted from every `color: var(--amx-slate-N)`
+   declaration, 2026-08-23) -- no colour changes, this file adds vocabulary
+   only. Six steps, not five: slate-100 and slate-200 are both real, distinct,
+   heavily-used text colours (103 and 173 uses), so collapsing them into one
+   token would force a pixel change for whichever step lost. ── */
+:root {
+  --ink-heading:   var(--amx-slate-100);  /* 103 uses -- headings, highest emphasis */
+  --ink-primary:   var(--amx-slate-200);  /* 173 uses -- primary body text */
+  --ink-emphasis:  var(--amx-slate-300);  /*  64 uses -- secondary-strong / emphasis */
+  --ink-secondary: var(--amx-slate-400);  /* 208 uses -- secondary / meta text (most common) */
+  --ink-muted:     var(--amx-slate-500);  /* 193 uses -- muted / placeholder */
+  --ink-faint:     var(--amx-slate-600);  /*  90 uses -- faint / disabled */
+}

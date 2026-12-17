@@ -1,0 +1,90 @@
+/* Semantic tokens — the only layer components/Tailwind should reference. */
+:root {
+  --color-primary: var(--amx-emerald-800);
+  --color-secondary: var(--amx-emerald-500);
+  --color-accent: var(--amx-emerald-400);
+  --color-error: var(--amx-red-500);
+
+  --color-surface: var(--amx-slate-800);
+  --color-surface-border: var(--amx-slate-700);
+
+  --color-card-border: var(--tint-accent-40);
+  /* GariPro Stack System --bg-page recipe (2026-08-23) -- 3-layer gradient,
+     exact fidelity to the artifact: https://claude.ai/code/artifact/9372ec95-1a70-44dc-9544-f338f3710627
+     Stops fade to transparent; body (globals.css) supplies the solid base
+     colour underneath, matching the artifact's own body{background:#043b2d}. */
+  --color-card-bg:
+    radial-gradient(ellipse 120% 90% at 0% 0%,
+      var(--tint-accent-400-26) 0%,
+      var(--tint-accent-14) 26%,
+      var(--bg-page-stop-1) 52%,
+      var(--bg-page-stop-2) 78%
+    ),
+    radial-gradient(ellipse 100% 80% at 100% 100%,
+      var(--tint-accent-16) 0%,
+      var(--bg-page-stop-3) 40%,
+      var(--bg-page-stop-4) 75%
+    ),
+    linear-gradient(160deg,
+      var(--bg-page-stop-5) 0%,
+      var(--bg-page-stop-6) 45%,
+      var(--bg-page-stop-7) 100%
+    );
+
+  --color-feedback-positive: var(--amx-green-500);
+  --color-feedback-violation: var(--amx-red-500);
+  --color-feedback-improvement: var(--amx-amber-500);
+  --color-feedback-critical: var(--amx-red-700);
+  --color-text-positive: var(--amx-green-300);
+  --color-text-violation: var(--amx-rose-300);
+  --color-text-improvement: var(--amx-amber-300);
+
+  /* Two extra palette roles. Tenant-overridable defaults (ThemeContext sets/removes
+     them from the tenant theme). Deliberately NOT named secondary/accent: those two
+     already mean emerald and are overwritten per tenant. support = interaction (hover edges, focus rings, links,
+     table headings; soft gold since 2026-10-20, was cyan), highlight = attention. */
+  --color-support: var(--amx-gold-300);
+  --color-highlight: var(--amx-gold-300);
+  /* strong gold for fills only; soft gold above is the edge/text/focus tone */
+  --color-highlight-strong: var(--amx-gold-500);
+  --color-warning: var(--amx-orange-400);
+  --color-info-quiet: var(--amx-mint-200);
+
+  --color-info: var(--amx-blue-500);
+  --color-info-text: var(--amx-blue-300);
+
+  /* Same GariPro Stack System --bg-page recipe as --color-card-bg above --
+     the artifact uses one formula for the whole page, not a separate
+     page-vs-card variant. */
+  --bg-dashboard: var(--color-card-bg);
+  --bg-instructor: var(--bg-dashboard);
+  --bg-student: var(--bg-dashboard);
+  --bg-platform: var(--bg-dashboard);
+
+  /* Ribbon (components/common/Ribbon): seven tones x three roles.
+     tone = base for the tint + border, text = soft-variant text, solid = solid-variant fill.
+     A tenant or a future light theme remaps these and nothing else. highlight follows the
+     tenant-overridable highlight roles; the rest come straight from the palette. */
+  --rb-on-solid: var(--amx-slate-900);
+  --rb-neutral-tone: var(--amx-slate-400);
+  --rb-neutral-text: var(--amx-slate-300);
+  --rb-neutral-solid: var(--amx-slate-500);
+  --rb-brand-tone: var(--amx-emerald-400);
+  --rb-brand-text: var(--amx-emerald-300);
+  --rb-brand-solid: var(--amx-emerald-400);
+  --rb-highlight-tone: var(--color-highlight);
+  --rb-highlight-text: var(--color-highlight);
+  --rb-highlight-solid: var(--color-highlight-strong);
+  --rb-success-tone: var(--amx-green-500);
+  --rb-success-text: var(--amx-green-300);
+  --rb-success-solid: var(--hex-green-400);
+  --rb-info-tone: var(--color-info);
+  --rb-info-text: var(--color-info-text);
+  --rb-info-solid: var(--amx-blue-400);
+  --rb-warning-tone: var(--amx-amber-400);
+  --rb-warning-text: var(--amx-amber-300);
+  --rb-warning-solid: var(--amx-amber-400);
+  --rb-danger-tone: var(--amx-red-400);
+  --rb-danger-text: var(--amx-rose-300);
+  --rb-danger-solid: var(--amx-red-400);
+}

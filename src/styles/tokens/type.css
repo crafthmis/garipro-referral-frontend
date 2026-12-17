@@ -1,0 +1,27 @@
+/* Typography scale + the "eyebrow label" combo re-authored across 40+ modules. */
+:root {
+  /* One app-wide font. --font-lexend is set by next/font in src/app/layout.tsx. */
+  --font-sans: var(--font-lexend), Lexend, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  /* Wider tracking for code-like text (voucher codes, IDs) now that there is no monospace face. */
+  --tracking-code: 0.12em;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* eyebrow: uppercase, small, tracked-out label above a heading */
+  --eyebrow-font-size: var(--font-size-xs);
+  --eyebrow-font-weight: var(--font-weight-medium);
+  --eyebrow-letter-spacing: 0.05em;
+  --eyebrow-color: var(--amx-slate-400);
+}

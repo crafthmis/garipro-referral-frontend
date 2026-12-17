@@ -1,0 +1,73 @@
+/* Raw palette — no semantic meaning. semantic.css maps these to usage. */
+:root {
+  /* emerald ramp (brand) */
+  --amx-emerald-50: #ecfdf5;
+  --amx-emerald-100: #d1fae5;
+  --amx-emerald-200: #a7f3d0;
+  --amx-emerald-300: #6ee7b7;
+  --amx-emerald-400: #34d399;
+  --amx-emerald-500: #10b981;
+  --amx-emerald-600: #059669;
+  --amx-emerald-700: #047857;
+  --amx-emerald-800: #065f46;
+  --amx-emerald-900: #064e3b;
+
+  /* slate ramp (surfaces/neutrals) -- green-tinted per the GariPro Stack System artifact (2026-08-23) */
+  --amx-slate-50: #fbfefd;
+  --amx-slate-100: #f6fcfa;
+  --amx-slate-200: #f0faf6;
+  --amx-slate-300: #e8f6f0;
+  --amx-slate-400: #d8efe6;
+  --amx-slate-500: #c6e5d8;
+  --amx-slate-600: #b0d8c8;
+  --amx-slate-700: #2f5749;
+  --amx-slate-800: #1e4a3c;
+  --amx-slate-900: #0d3529;
+
+  /* red ramp (errors/destructive) */
+  --amx-red-400: #f87171;
+  --amx-red-500: #ef4444;
+  --amx-red-700: #b91c1c;
+
+  /* amber ramp (warnings/improvement) */
+  --amx-amber-300: #fcd34d;
+  --amx-amber-400: #fbbf24;
+  --amx-amber-500: #f59e0b;
+
+  /* green ramp (positive feedback, distinct from brand emerald) */
+  --amx-green-300: #86efac;
+  --amx-green-500: #22c55e;
+
+  /* rose ramp (violations) */
+  --amx-rose-300: #fca5a5;
+
+  /* blue ramp (info/secondary accents) */
+  --amx-blue-300: #93c5fd;
+  --amx-blue-400: #60a5fa;
+  --amx-blue-500: #3b82f6;
+  --amx-blue-600: #2563eb;
+  --amx-blue-700: #1d4ed8;
+  --amx-blue-900: #172554;
+  --amx-blue-950: #1e3a5f;
+
+  /* purple ramp (secondary info/decorative accents) */
+  --amx-purple-300: #c084fc;
+  --amx-purple-500: #a855f7;
+
+  /* gold -- app-wide "highlight" role default (warm champagne accent; deliberately
+     softer than --amx-amber-* which means warning) */
+  --amx-gold-300: #e8cf8f;
+
+  /* strong gold -- fills only (active marker, selected date, count badges, one featured action per screen).
+     Soft gold (--amx-gold-300) is the text/edge/focus tone. */
+  --amx-gold-500: #f5b301;
+
+  /* orange -- warnings in shared components, kept distinct from brand gold */
+  --amx-orange-400: #fb923c;
+
+  /* mint grey -- quiet information tone (replaces cyan for "info") */
+  --amx-mint-200: #b7d8cb;
+
+  /* absolute white */
+  --amx-white: #ffffff;
+}

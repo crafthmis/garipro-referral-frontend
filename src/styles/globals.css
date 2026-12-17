@@ -1,0 +1,198 @@
+@import './tokens/index.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Landscape Mode Heights */
+  --game-height-desktop: 600px;        /* For large screens (851px+ height) */
+  --game-height-tablet: 520px;         /* For tablets (521px-850px height) */
+  --game-height-mobile-large: 420px;   /* For large phones (451px-520px height) */
+  --game-height-mobile-medium: 380px;  /* For medium phones (421px-450px height) */
+  --game-height-mobile-small: 320px;   /* For small phones (up to 420px height) */
+  
+  /* Portrait Mode Height */
+  --game-height-portrait: 500px;
+
+  /* Container Max Width */
+  --game-max-width: 1200px;            /* Maximum width of the game container */
+
+  /* Desktop sidebar rail width -- SideBar.tsx keeps this in sync with its
+     own fold state (280px labeled / 64px folded) so non-game pages' main
+     content padding never drifts out of sync with the rail's actual width. */
+  --sidebar-rail-width: 280px;
+}
+
+/* Custom global styles */
+html,
+body {
+  padding: 0;
+  /* --color-card-bg's gradient layers fade to transparent (GariPro Stack
+     System recipe) -- background-color supplies the solid base underneath,
+     matching the artifact's own body{background:#043b2d}. */
+  background-color: var(--bg-page-base);
+  background-image: var(--color-card-bg);
+  background-attachment: fixed;
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom utility classes */
+@layer components {
+  .container {
+    @apply px-4 mx-auto max-w-7xl;
+  }
+
+  .btn {
+    @apply px-4 py-2 font-medium rounded-md transition-colors;
+  }
+
+  .btn-outline {
+    @apply border border-slate-300 text-slate-700 hover:bg-slate-100;
+  }
+}
+
+/* Add vertical text orientation class for side header */
+.writing-mode-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+/* Side header layout adjustments */
+.has-side-header {
+  padding-left: env(safe-area-inset-left, 0);
+}
+
+/* Sidebar layout transitions */
+main, footer {
+  transition: margin 0.3s ease-in-out;
+}
+
+@media (orientation: landscape) and (max-width: 768px) {
+  .has-side-header {
+    /* Adjust as needed for the side header */
+    padding-left: 3.5rem; /* Same as the side header width (w-14 = 3.5rem) */
+  }
+  
+  /* Ensure the menu button on side header doesn't overlay content */
+  .has-side-header .game-canvas {
+    margin-left: 0.5rem;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pulse {
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Button Styles */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--amx-emerald-300);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--amx-emerald-600);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--amx-emerald-700);
+  color: var(--amx-emerald-200);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--amx-slate-400);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-surface-border);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background-color: var(--amx-slate-700);
+  color: var(--amx-slate-300);
+}
+
+.custom-container {
+  background: var(--color-card-bg);
+}
+
+/* Global Scrollbar Styles: soft inset pill. 12px grab area, the visible thumb
+   is inset by a transparent 3px border. Firefox gets the thin equivalent. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--amx-gold-300) 50%, transparent) transparent;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--amx-gold-300) 42%, transparent);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--amx-gold-500) 85%, transparent);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--amx-gold-500);
+}
+
+/* Next.js Dev Tools portal (dev-mode only, never present in a production
+   build) -- devIndicators:false in next.config.mjs only hides its trigger
+   button, not the <nextjs-portal> shadow-DOM host itself, which kept
+   rendering as a dark box in the bottom-left corner and was repeatedly
+   mistaken for app content sitting on the game board during screenshot-
+   driven verification. CSS can target a shadow-DOM host from the outer
+   document even though it can't style inside it -- display:none here
+   removes the whole thing regardless of what Next renders inside it. */
+nextjs-portal {
+  display: none !important;
+}
+/* Printing a report (components/reports): only the element marked data-report-print is printed -- no menu, bars or footer. */
+@media print {
+  body:has([data-report-print]) * { visibility: hidden !important; }
+  body:has([data-report-print]) [data-report-print],
+  body:has([data-report-print]) [data-report-print] * { visibility: visible !important; }
+  body:has([data-report-print]) [data-report-print] { position: absolute; left: 0; top: 0; width: 100%; min-height: 0 !important; }
+  body:has([data-report-print]) { background: #fff !important; }
+}

@@ -1,0 +1,362 @@
+/* -- Surfaces, borders, accent/status tints -----------------------------
+   Generated from the real literal distribution across every CSS module
+   under src/components and src/app (2026-08-23). Every value below is
+   byte-identical to the literal(s) it is
+   meant to replace -- this file introduces vocabulary only, it changes no
+   rendered pixel on its own. Token name equals role plus opacity written as
+   an integer percent (e.g. -15 means 15% alpha), so the name states the
+   value directly.
+
+   Coverage: steps used >=3-5x within their colour family (see per-family
+   threshold below) earned a token here. Rarer steps stay literal until a
+   migration stage actually needs them -- see activeContext.md Stage 2 gate.
+   Do NOT hand-add steps here; regenerate from _gen_tokens.js so counts stay
+   verifiable. -- */
+:root {
+
+  /* tint-accent -- rgb(16,185,129) -- emerald-500 -- brand accent */
+  --tint-accent-02: rgba(16,185,129, 0.02);
+  --tint-accent-04: rgba(16,185,129, 0.04);
+  --tint-accent-05: rgba(16,185,129, 0.05);
+  --tint-accent-06: rgba(16,185,129, 0.06);
+  --tint-accent-07: rgba(16,185,129, 0.07);
+  --tint-accent-08: rgba(16,185,129, 0.08);
+  --tint-accent-10: rgba(16,185,129, 0.1);
+  --tint-accent-12: rgba(16,185,129, 0.12);
+  --tint-accent-14: rgba(16,185,129, 0.14);
+  --tint-accent-15: rgba(16,185,129, 0.15);
+  --tint-accent-18: rgba(16,185,129, 0.18);
+  --tint-accent-20: rgba(16,185,129, 0.2);
+  --tint-accent-25: rgba(16,185,129, 0.25);
+  --tint-accent-30: rgba(16,185,129, 0.3);
+  --tint-accent-35: rgba(16,185,129, 0.35);
+  --tint-accent-40: rgba(16,185,129, 0.4);
+  --tint-accent-45: rgba(16,185,129, 0.45);
+  --tint-accent-50: rgba(16,185,129, 0.5);
+  --tint-accent-60: rgba(16,185,129, 0.6);
+  --tint-accent-70: rgba(16,185,129, 0.7);
+
+  /* tint-accent-600 -- rgb(5,150,105) -- emerald-600 */
+  --tint-accent-600-06: rgba(5,150,105, 0.06);
+  --tint-accent-600-07: rgba(5,150,105, 0.07);
+  --tint-accent-600-08: rgba(5,150,105, 0.08);
+  --tint-accent-600-10: rgba(5,150,105, 0.1);
+  --tint-accent-600-12: rgba(5,150,105, 0.12);
+  --tint-accent-600-20: rgba(5,150,105, 0.2);
+  --tint-accent-600-25: rgba(5,150,105, 0.25);
+  --tint-accent-600-60: rgba(5,150,105, 0.6);
+
+  /* tint-accent-400 -- rgb(52,211,153) -- emerald-400 */
+  --tint-accent-400-08: rgba(52,211,153, 0.08);
+  --tint-accent-400-10: rgba(52,211,153, 0.1);
+  --tint-accent-400-15: rgba(52,211,153, 0.15);
+  --tint-accent-400-20: rgba(52,211,153, 0.2);
+  --tint-accent-400-25: rgba(52,211,153, 0.25);
+  --tint-accent-400-30: rgba(52,211,153, 0.3);
+  --tint-accent-400-40: rgba(52,211,153, 0.4);
+  --tint-accent-400-60: rgba(52,211,153, 0.6);
+
+  /* tint-accent-900 -- rgb(6,78,59) -- emerald-900 */
+  --tint-accent-900-45: rgba(6,78,59, 0.45);
+  --tint-accent-900-50: rgba(6,78,59, 0.5);
+  --tint-accent-900-80: rgba(6,78,59, 0.8);
+  --tint-accent-900-90: rgba(6,78,59, 0.9);
+  --tint-accent-900-100: rgba(6,78,59, 1);
+
+  /* tint-accent-deep -- rgb(4,120,87) -- gradient-stop green, between 600/900 */
+  --tint-accent-deep-55: rgba(4,120,87, 0.55);
+  --tint-accent-deep-70: rgba(4,120,87, 0.7);
+  --tint-accent-deep-85: rgba(4,120,87, 0.85);
+
+  /* tint-accent-forest -- rgb(6,95,70) -- gradient-stop green */
+  --tint-accent-forest-70: rgba(6,95,70, 0.7);
+
+  /* surface-ground -- rgb(13,53,41) -- slate-900 (green-tinted, 2026-08-23) -- deep ground */
+  --surface-ground-30: rgba(13,53,41, 0.3);
+  --surface-ground-40: rgba(13,53,41, 0.4);
+  --surface-ground-45: rgba(13,53,41, 0.45);
+  --surface-ground-50: rgba(13,53,41, 0.5);
+  --surface-ground-55: rgba(13,53,41, 0.55);
+  --surface-ground-60: rgba(13,53,41, 0.6);
+  --surface-ground-70: rgba(13,53,41, 0.7);
+  --surface-ground-80: rgba(13,53,41, 0.8);
+  --surface-ground-90: rgba(13,53,41, 0.9);
+  --surface-ground-95: rgba(13,53,41, 0.95);
+  --surface-ground-97: rgba(13,53,41, 0.97);
+  --surface-ground-100: rgba(13,53,41, 1);
+
+  /* surface-raised -- rgb(30,74,60) -- slate-800 (green-tinted, 2026-08-23) -- raised card fill */
+  --surface-raised-50: rgba(30,74,60, 0.5);
+  --surface-raised-60: rgba(30,74,60, 0.6);
+  --surface-raised-70: rgba(30,74,60, 0.7);
+  --surface-raised-75: rgba(30,74,60, 0.75);
+  --surface-raised-80: rgba(30,74,60, 0.8);
+  --surface-raised-90: rgba(30,74,60, 0.9);
+  --surface-raised-95: rgba(30,74,60, 0.95);
+
+  /* surface-raised-alt -- rgb(47,87,73) -- slate-700 (green-tinted, 2026-08-23) */
+  --surface-raised-alt-50: rgba(47,87,73, 0.5);
+  --surface-raised-alt-60: rgba(47,87,73, 0.6);
+  --surface-raised-alt-70: rgba(47,87,73, 0.7);
+  --surface-raised-alt-80: rgba(47,87,73, 0.8);
+
+  /* surface-raised-gray -- rgb(55,65,81) -- gray-700 (legacy, non-slate) */
+  --surface-raised-gray-80: rgba(55,65,81, 0.8);
+
+  /* tint-neutral-500 -- rgb(198,229,216) -- slate-500 (green-tinted, 2026-08-23) */
+  --tint-neutral-500-15: rgba(198,229,216, 0.15);
+  --tint-neutral-500-25: rgba(198,229,216, 0.25);
+  --tint-neutral-500-35: rgba(198,229,216, 0.35);
+
+  /* tint-neutral-400 -- rgb(216,239,230) -- slate-400 (green-tinted, 2026-08-23) */
+  --tint-neutral-400-08: rgba(216,239,230, 0.08);
+  --tint-neutral-400-10: rgba(216,239,230, 0.1);
+  --tint-neutral-400-15: rgba(216,239,230, 0.15);
+  --tint-neutral-400-20: rgba(216,239,230, 0.2);
+  --tint-neutral-400-30: rgba(216,239,230, 0.3);
+
+  /* border-white -- rgb(255,255,255) -- hairlines / overlays on dark surfaces */
+  --border-white-02: rgba(255,255,255, 0.02);
+  --border-white-03: rgba(255,255,255, 0.03);
+  --border-white-04: rgba(255,255,255, 0.04);
+  --border-white-05: rgba(255,255,255, 0.05);
+  --border-white-06: rgba(255,255,255, 0.06);
+  --border-white-07: rgba(255,255,255, 0.07);
+  --border-white-08: rgba(255,255,255, 0.08);
+  --border-white-10: rgba(255,255,255, 0.1);
+  --border-white-14: rgba(255,255,255, 0.14);
+  --border-white-09: rgba(255,255,255, 0.09);
+  --border-white-15: rgba(255,255,255, 0.15);
+  --border-white-22: rgba(255,255,255, 0.22);
+  --border-white-16: rgba(255,255,255, 0.16);
+
+  /* tint-green -- rgb(34,197,94) -- amx-green-500, positive/correct status */
+  --tint-green-500-16: rgba(34,197,94, 0.16);
+  --tint-green-500-18: rgba(34,197,94, 0.18);
+  --tint-green-500-50: rgba(34,197,94, 0.5);
+  --tint-green-500-55: rgba(34,197,94, 0.55);
+
+  /* tint-amber -- rgb(245,158,11) -- amx-amber-500, provisional/improvement status */
+  --tint-amber-500-12: rgba(245,158,11, 0.12);
+  --tint-amber-500-16: rgba(245,158,11, 0.16);
+  --tint-amber-500-50: rgba(245,158,11, 0.5);
+
+  /* tint-red -- rgb(239,68,68) -- amx-red-500, incorrect/violation status */
+  --tint-red-500-16: rgba(239,68,68, 0.16);
+  --tint-red-500-50: rgba(239,68,68, 0.5);
+
+  /* shadow-black -- rgb(0,0,0) -- drop shadows */
+  --shadow-black-20: rgba(0,0,0, 0.2);
+  --shadow-black-35: rgba(0,0,0, 0.35);
+  --shadow-black-40: rgba(0,0,0, 0.4);
+
+  /* tint-danger -- rgb(239,68,68) -- red-500 */
+  --tint-danger-08: rgba(239,68,68, 0.08);
+  --tint-danger-10: rgba(239,68,68, 0.1);
+  --tint-danger-12: rgba(239,68,68, 0.12);
+  --tint-danger-14: rgba(239,68,68, 0.14);
+  --tint-danger-15: rgba(239,68,68, 0.15);
+  --tint-danger-20: rgba(239,68,68, 0.2);
+  --tint-danger-25: rgba(239,68,68, 0.25);
+  --tint-danger-30: rgba(239,68,68, 0.3);
+  --tint-danger-35: rgba(239,68,68, 0.35);
+  --tint-danger-70: rgba(239,68,68, 0.7);
+
+  /* tint-danger-soft -- rgb(248,113,113) -- red-400 / rose */
+  --tint-danger-soft-08: rgba(248,113,113, 0.08);
+  --tint-danger-soft-12: rgba(248,113,113, 0.12);
+  --tint-danger-soft-15: rgba(248,113,113, 0.15);
+  --tint-danger-soft-25: rgba(248,113,113, 0.25);
+  --tint-danger-soft-30: rgba(248,113,113, 0.3);
+
+  /* tint-warning -- rgb(245,158,11) -- amber-500 */
+  --tint-warning-12: rgba(245,158,11, 0.12);
+  --tint-warning-14: rgba(245,158,11, 0.14);
+  --tint-warning-15: rgba(245,158,11, 0.15);
+  --tint-warning-25: rgba(245,158,11, 0.25);
+
+  /* tint-warning-soft -- rgb(251,191,36) -- amber-400 */
+  --tint-warning-soft-07: rgba(251,191,36, 0.07);
+  --tint-warning-soft-15: rgba(251,191,36, 0.15);
+  --tint-warning-soft-25: rgba(251,191,36, 0.25);
+  --tint-warning-soft-70: rgba(251,191,36, 0.7);
+
+  /* tint-info -- rgb(59,130,246) -- blue-500 */
+  --tint-info-10: rgba(59,130,246, 0.1);
+  --tint-info-15: rgba(59,130,246, 0.15);
+
+  /* tint-info-soft -- rgb(96,165,250) -- blue-400 */
+  --tint-info-soft-15: rgba(96,165,250, 0.15);
+  --tint-info-soft-25: rgba(96,165,250, 0.25);
+
+  /* tint-success -- rgb(34,197,94) -- green-500 */
+  --tint-success-12: rgba(34,197,94, 0.12);
+  --tint-success-15: rgba(34,197,94, 0.15);
+  --tint-success-30: rgba(34,197,94, 0.3);
+  --tint-success-70: rgba(34,197,94, 0.7);
+
+  /* tint-success-soft -- rgb(74,222,128) -- green-400 */
+  --tint-success-soft-12: rgba(74,222,128, 0.12);
+
+  /* tint-purple -- rgb(168,85,247) -- purple-500 */
+  --tint-purple-15: rgba(168,85,247, 0.15);
+
+  /* tint-violet -- rgb(167,139,250) -- violet-400 */
+  --tint-violet-15: rgba(167,139,250, 0.15);
+  --tint-violet-25: rgba(167,139,250, 0.25);
+
+  /* tint-indigo -- rgb(99,102,241) -- indigo-500 */
+  --tint-indigo-12: rgba(99,102,241, 0.12);
+  --tint-indigo-15: rgba(99,102,241, 0.15);
+  --tint-indigo-25: rgba(99,102,241, 0.25);
+}
+
+/* -- Hex literal tints (Stage 0 extension, added after the courses pilot
+   surfaced that the original generator only ever parsed rgba(), never
+   #hex) -- named by their real Tailwind v3 identity where the hex matches
+   exactly (confirmed, not guessed), else a numbered custom slot. Same
+   byte-identical rule as everywhere else in this file. -- */
+:root {
+  --hex-gray-500: #6b7280; /* 25 uses */
+  --hex-green-400: #4ade80; /* 22 uses */
+  --hex-gray-400: #9ca3af; /* 20 uses */
+  --hex-gray-300: #d1d5db; /* 19 uses */
+  --hex-gray-700: #374151; /* 17 uses */
+  --hex-violet-400: #a78bfa; /* 9 uses */
+  --hex-red-900: #7f1d1d; /* 9 uses */
+  --hex-indigo-300: #a5b4fc; /* 8 uses */
+  --hex-gray-600: #4b5563; /* 7 uses */
+  --hex-green-900: #14532d; /* 4 uses */
+  --hex-green-800: #166534; /* 4 uses */
+  --hex-custom-1: #293548; /* 4 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-custom-2: #4b6b4b; /* 3 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-amber-600: #d97706; /* 3 uses */
+  --hex-red-600: #dc2626; /* 3 uses */
+  --hex-violet-500: #8b5cf6; /* 3 uses */
+  --hex-green-600: #16a34a; /* 3 uses */
+  --hex-blue-200: #bfdbfe; /* 3 uses */
+  --hex-emerald-950: #022c22; /* 3 uses */
+  --hex-custom-3: #991b1b; /* 3 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-indigo-500: #6366f1; /* 3 uses */
+  --hex-custom-4: #243044; /* 3 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-gray-50: #f9fafb; /* 3 uses */
+  --hex-emerald-500: #10b981; /* 3 uses */
+  --hex-custom-5: #4b8b6b; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-violet-600: #7c3aed; /* 2 uses */
+  --hex-violet-300: #c4b5fd; /* 2 uses */
+  --hex-green-50: #f0fdf4; /* 2 uses */
+  --hex-custom-6: #ff5f57; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-custom-7: #febc2e; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-custom-8: #28c840; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-indigo-400: #818cf8; /* 2 uses */
+  --hex-gray-200: #e5e7eb; /* 2 uses */
+  --hex-custom-9: #243348; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-custom-10: #1e40af; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-custom-11: #0f1f40; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+  --hex-custom-12: #1c2436; /* 2 uses -- not a recognised Tailwind default, verify before reuse */
+}
+
+/* -- Stage 2 pilot additions (2026-08-23) -- real reuse the courses domain
+   surfaced below the original whole-codebase per-family threshold. -- */
+:root {
+  --tint-danger-18: rgba(239,68,68, 0.18);
+  --tint-danger-24: rgba(239,68,68, 0.24);
+  --border-white-12: rgba(255,255,255, 0.12);
+  --surface-ground-35: rgba(13,53,41, 0.35);
+  --tint-warning-70: rgba(245,158,11, 0.7);
+  --tint-warning-06: rgba(245,158,11, 0.06);
+  --tint-neutral-500-60: rgba(198,229,216, 0.6);
+  --tint-accent-22: rgba(16,185,129, 0.22);
+}
+
+/* -- common-domain additions (2026-08-23) -- real reuse (>=2 uses) the
+   common migration surfaced below the original whole-codebase threshold. -- */
+:root {
+  --tint-accent-400-55: rgba(52,211,153, 0.55);
+  --shadow-black-10: rgba(0,0,0, 0.1);
+  --shadow-black-14: rgba(0,0,0, 0.14);
+  --shadow-black-30: rgba(0,0,0, 0.3);
+  --tint-accent-600-40: rgba(5,150,105, 0.4);
+  --tint-accent-600-09: rgba(5,150,105, 0.09);
+  --tint-success-07: rgba(34,197,94, 0.07);
+  --tint-info-70: rgba(59,130,246, 0.7);
+  --tint-purple-70: rgba(168,85,247, 0.7);
+  --tint-accent-600-30: rgba(5,150,105, 0.3);
+}
+
+/* -- Stage 12 gap resolution (2026-08-23) -- real reuse (>=2 uses) the
+   4-agent fan-out surfaced below the original whole-codebase threshold. -- */
+:root {
+  --tint-accent-55: rgba(16,185,129, 0.55);
+  --tint-accent-65: rgba(16,185,129, 0.65);
+  --tint-accent-400-12: rgba(52,211,153, 0.12);
+  --tint-accent-400-16: rgba(52,211,153, 0.16);
+  --tint-accent-400-45: rgba(52,211,153, 0.45);
+  --tint-accent-600-04: rgba(5,150,105, 0.04);
+  --tint-accent-600-35: rgba(5,150,105, 0.35);
+  --tint-danger-06: rgba(239,68,68, 0.06);
+  --tint-danger-07: rgba(239,68,68, 0.07);
+  --tint-danger-40: rgba(239,68,68, 0.4);
+  --tint-danger-soft-20: rgba(248,113,113, 0.2);
+  --tint-danger-soft-35: rgba(248,113,113, 0.35);
+  --tint-warning-10: rgba(245,158,11, 0.1);
+  --tint-warning-soft-10: rgba(251,191,36, 0.1);
+  --tint-warning-soft-12: rgba(251,191,36, 0.12);
+  --tint-warning-soft-30: rgba(251,191,36, 0.3);
+  --tint-indigo-10: rgba(99,102,241, 0.1);
+  --tint-indigo-20: rgba(99,102,241, 0.2);
+  --tint-indigo-70: rgba(99,102,241, 0.7);
+  --tint-success-25: rgba(34,197,94, 0.25);
+  --tint-success-soft-35: rgba(74,222,128, 0.35);
+  --border-white-20: rgba(255,255,255, 0.2);
+  --border-white-30: rgba(255,255,255, 0.3);
+  --surface-ground-00: rgba(13,53,41, 0);
+  --surface-ground-65: rgba(13,53,41, 0.65);
+  --surface-ground-85: rgba(13,53,41, 0.85);
+  --surface-raised-00: rgba(30,74,60, 0);
+  --surface-raised-alt-30: rgba(47,87,73, 0.3);
+  --surface-raised-gray-30: rgba(55,65,81, 0.3);
+  --surface-raised-gray-40: rgba(55,65,81, 0.4);
+  --surface-raised-gray-50: rgba(55,65,81, 0.5);
+  --surface-raised-gray-60: rgba(55,65,81, 0.6);
+  --tint-neutral-400-14: rgba(216,239,230, 0.14);
+  --tint-neutral-400-25: rgba(216,239,230, 0.25);
+
+  /* tint-support / tint-highlight -- derived from --color-support / --color-highlight
+     with color-mix so a tenant override of those colours carries through to every tint
+     (the rgba tints above are static and do not follow tenant themes). */
+  --tint-support-8: color-mix(in srgb, var(--color-support) 8%, transparent);
+  --tint-support-12: color-mix(in srgb, var(--color-support) 12%, transparent);
+  --tint-support-15: color-mix(in srgb, var(--color-support) 15%, transparent);
+  --tint-support-25: color-mix(in srgb, var(--color-support) 25%, transparent);
+  --tint-support-40: color-mix(in srgb, var(--color-support) 40%, transparent);
+  --tint-highlight-8: color-mix(in srgb, var(--color-highlight) 8%, transparent);
+  --tint-highlight-12: color-mix(in srgb, var(--color-highlight) 12%, transparent);
+  --tint-highlight-15: color-mix(in srgb, var(--color-highlight) 15%, transparent);
+  --tint-highlight-25: color-mix(in srgb, var(--color-highlight) 25%, transparent);
+  --tint-highlight-40: color-mix(in srgb, var(--color-highlight) 40%, transparent);
+
+  /* tint-gray-900 -- rgb(17,24,39) -- gray-900 */
+  --tint-gray-900-80: rgba(17,24,39, 0.8);
+
+  /* tint-blue-800 -- rgb(30,64,175) -- blue-800 (matches --hex-custom-10) */
+  --tint-blue-800-35: rgba(30,64,175, 0.35);
+
+  /* border-gray-600 -- rgb(75,85,99) -- gray-600, opaque divider (matches --hex-gray-600) */
+  --border-gray-600-100: rgba(75,85,99, 1);
+
+  /* -- Stage 0: --bg-page gradient-stop colours (2026-08-23, GariPro Stack
+     System palette adoption) -- single-purpose stops for semantic.css's
+     --color-card-bg/--bg-dashboard 3-layer recipe, not general-purpose
+     tints (each used exactly once, in that one gradient formula). -- */
+  --tint-accent-400-26: rgba(52,211,153, 0.26);
+  --tint-accent-16: rgba(16,185,129, 0.16);
+  --bg-page-stop-1: rgba(6,120,90, 0.30);
+  --bg-page-stop-2: rgba(3,58,45, 0);
+  --bg-page-stop-3: rgba(6,100,75, 0.20);
+  --bg-page-stop-4: rgba(3,52,40, 0);
+  --bg-page-stop-5: rgba(6,110,82, 0.34);
+  --bg-page-stop-6: rgba(4,62,48, 0.55);
+  --bg-page-stop-7: rgba(3,48,37, 0.85);
+  --bg-page-base: #043b2d; /* solid body colour beneath --color-card-bg's transparent-ending gradient, matches the artifact's body{background:#043b2d} exactly */
+}
