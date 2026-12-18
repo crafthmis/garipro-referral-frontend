@@ -99,6 +99,7 @@ export const PERMISSION_MENU: PermissionMenuItem[] = [
     anyOf: ['referrals.read_all', 'referrals.read_own'],
     hrefs: { instructor: '/instructor/referrals', content_creator: '/content-creator/referrals', admin: '/admin/referrals' },
   },
+  { label: 'Invites', icon: Mail, anyOf: ['invites.read_all'], hrefs: { admin: '/admin/invites' } },
   { label: 'Purchases', icon: Receipt, anyOf: ['purchases.read_all'], hrefs: { admin: '/admin/purchases' } },
   { label: 'Users', icon: Users, anyOf: ['staff_users.create'], hrefs: { admin: '/admin/users' } },
   {

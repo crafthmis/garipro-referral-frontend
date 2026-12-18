@@ -1,5 +1,5 @@
-import ComingSoon from '@/components/ComingSoon';
+import InvitesList from '@/components/invites/InvitesList';
 
 export default function InstructorInvitesPage() {
-  return <ComingSoon title="Invites" description="Inviting students to your courses is coming soon." />;
+  return <InvitesList />;
 }

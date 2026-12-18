@@ -1,12 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { verifyInvite } from '@/api/inviteService';
 import { purchaseErrorCode, purchaseErrorMessage, purchaseFieldErrors } from '@/api/purchaseErrors';
 import { registerStudent } from '@/api/purchaseService';
 import Button from '@/components/common/Form/Button';
 import Input from '@/components/common/Form/Input';
 import Notice from '@/components/common/Panel/Notice';
 import NavigationLink from '@/components/NavigationLink';
+import type { VerifyInviteResult } from '@/types/invite';
 import type { RegisterStudentInput } from '@/types/purchase';
 import styles from './StudentRegisterForm.module.css';
 
@@ -37,6 +40,25 @@ const StudentRegisterForm = () => {
   const [formError, setFormError] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isDone, setIsDone] = useState(false);
+  const inviteCode = useSearchParams().get('invite')?.trim() ?? '';
+  const verifiedFor = useRef('');
+  const [invite, setInvite] = useState<VerifyInviteResult | null>(null);
+  const [inviteFailed, setInviteFailed] = useState(false);
+
+  // One check per code, also under React strict mode; the code is never logged or shown.
+  useEffect(() => {
+    if (!inviteCode || verifiedFor.current === inviteCode) return;
+    verifiedFor.current = inviteCode;
+    verifyInvite({ code: inviteCode })
+      .then((result) => {
+        setInvite(result);
+        setValues((prev) => (prev.first_name ? prev : { ...prev, first_name: result.student_first_name }));
+      })
+      .catch((err) => {
+        console.error('[StudentRegisterForm] Invite check failed:', err);
+        setInviteFailed(true);
+      });
+  }, [inviteCode]);
 
   const setField = (name: FieldName) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setValues((prev) => ({ ...prev, [name]: e.target.value }));
@@ -100,6 +122,12 @@ const StudentRegisterForm = () => {
         <h1 className={styles.title}>Create your account</h1>
         <p className={styles.subtitle}>Sign up as a student. You sign in afterwards with a one-time code.</p>
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
+          {invite && (
+            <Notice tone="success">
+              Hi {invite.student_first_name}, you are invited to buy {invite.category_label}. Sign up with the phone number your invitation was sent to.
+            </Notice>
+          )}
+          {inviteFailed && <Notice tone="warning">This invitation link is not valid. You can still create an account.</Notice>}
           {formError && <Notice tone="error">{formError}</Notice>}
           <Input label="First name" name="first_name" value={values.first_name} onChange={setField('first_name')} error={errors.first_name} autoComplete="given-name" disabled={isSending} />
           <Input label="Last name" name="last_name" value={values.last_name} onChange={setField('last_name')} error={errors.last_name} autoComplete="family-name" disabled={isSending} />
