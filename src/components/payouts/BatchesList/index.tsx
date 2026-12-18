@@ -11,6 +11,7 @@ import StatusPill, { type PillVariant } from '@/components/common/Form/StatusPil
 import Switch from '@/components/common/Form/Switch';
 import Panel from '@/components/common/Panel';
 import Notice from '@/components/common/Panel/Notice';
+import SchedulePanel from '@/components/payouts/SchedulePanel';
 import PageShell from '@/components/PageShell';
 import { kes } from '@/components/payouts/money';
 import { useAsyncData } from '@/hooks/useAsyncData';
@@ -29,8 +30,8 @@ const day = (value: string | null): string => (value ? value.slice(0, 10) : '-')
 
 const COLUMNS: Array<DataTableColumn<PayoutBatch>> = [
   {
-    key: 'friday',
-    header: 'Friday',
+    key: 'payoutDay',
+    header: 'Payout day',
     rowHeader: true,
     render: (b) => <Link href={`/admin/payouts/${b.batch_id}`}>{day(b.friday_date)}</Link>,
   },
@@ -80,18 +81,23 @@ const BatchesList = () => {
   };
 
   return (
-    <PageShell title="Payouts" subtitle="The Friday payout batches.">
+    <PageShell title="Payouts" subtitle="The payout batches.">
+      <div className={styles.top}>
+        <Panel title="Pause">
+          {pause.error && <Notice tone="error">The pause state could not be loaded.</Notice>}
+          <div className={styles.pause}>
+            <Switch
+              label="Pause the payout batch"
+              checked={paused}
+              disabled={pause.isLoading || pause.data === null || isSaving}
+              onChange={(next) => setWanted(next)}
+            />
+            <p className={styles.pauseText}>{paused ? 'Payouts are paused. No payout batch will be built.' : 'Payouts are running. A batch is built on each payout day.'}</p>
+          </div>
+        </Panel>
+        <SchedulePanel onSaved={batches.reload} />
+      </div>
       <Panel>
-        {pause.error && <Notice tone="error">The pause state could not be loaded.</Notice>}
-        <div className={styles.pause}>
-          <Switch
-            label="Pause the Friday payout batch"
-            checked={paused}
-            disabled={pause.isLoading || pause.data === null || isSaving}
-            onChange={(next) => setWanted(next)}
-          />
-          <p className={styles.pauseText}>{paused ? 'Payouts are paused. No Friday batch will be built.' : 'Payouts are running. A batch is built every Friday.'}</p>
-        </div>
         {batches.error && <Notice tone="error">Batches could not be loaded. Try again in a moment.</Notice>}
         <DataTable
           columns={COLUMNS}
@@ -114,8 +120,8 @@ const BatchesList = () => {
         {saveError && <Notice tone="error">{saveError}</Notice>}
         <p className={styles.help}>
           {wanted
-            ? 'Pausing stops the next Friday batch from being built. Nobody is paid until you resume.'
-            : 'Resuming lets the next Friday batch run and pay what is due.'}
+            ? 'Pausing stops the next payout batch from being built. Nobody is paid until you resume.'
+            : 'Resuming lets the next payout batch run and pay what is due.'}
         </p>
         <div className={styles.footer}>
           <Button type="button" variant="secondary" fullWidth={false} onClick={closeDialog} disabled={isSaving}>

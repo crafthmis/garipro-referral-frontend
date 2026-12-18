@@ -132,7 +132,7 @@ const BatchDetail = ({ batchId }: BatchDetailProps) => {
   const info = batch.data?.batch;
 
   return (
-    <PageShell title={info ? `Batch ${day(info.friday_date)}` : 'Payout batch'} subtitle="Payouts of one Friday batch." trail={[{ label: 'Payouts', href: '/admin/payouts' }]}>
+    <PageShell title={info ? `Batch ${day(info.friday_date)}` : 'Payout batch'} subtitle="Payouts of one batch." trail={[{ label: 'Payouts', href: '/admin/payouts' }]}>
       <Panel title="Summary">
         {batch.error && <Notice tone="error">The batch could not be loaded. Try again in a moment.</Notice>}
         {info && (

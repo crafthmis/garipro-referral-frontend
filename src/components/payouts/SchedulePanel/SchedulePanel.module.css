@@ -1,0 +1,28 @@
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fields > * {
+  flex: 1 1 10rem;
+}
+
+.next {
+  margin: 0.75rem 0 0;
+  color: var(--amx-slate-500);
+  font-size: var(--font-size-sm);
+}
+
+.help {
+  margin: 0 0 1rem;
+  color: var(--amx-slate-500);
+  font-size: var(--font-size-sm);
+}
+
+.footer {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}

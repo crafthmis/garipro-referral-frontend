@@ -5,9 +5,11 @@ import type {
   PayoutDetail,
   PayoutDetailList,
   PayoutListQuery,
+  PayoutSchedule,
   PayoutsPaused,
   SavePayoutDetailsInput,
   SavePayoutDetailsResult,
+  SetPayoutScheduleInput,
   WhtSchedule,
 } from '@/types/payout';
 
@@ -46,7 +48,7 @@ export const listPayoutDetails = (query: PayoutListQuery = {}): Promise<PayoutDe
 export const verifyPayoutDetails = (userId: number): Promise<void> =>
   _write<void>(`/api/payout-details/${_id(userId)}/verify`, 'POST');
 
-/** payouts.read_all: the Friday batches, newest first. */
+/** payouts.read_all: the payout batches, newest first. */
 export const listPayoutBatches = (query: PayoutListQuery = {}): Promise<PayoutBatchList> =>
   apiRequest<PayoutBatchList>(`/api/payouts/batches${_query({ limit: query.limit, offset: query.offset })}`);
 
@@ -66,9 +68,16 @@ export const markPayoutPaid = (payoutId: number, reference: string): Promise<voi
 export const markPayoutFailed = (payoutId: number, reason: string): Promise<void> =>
   _write<void>(`/api/payouts/${_id(payoutId)}/mark-failed`, 'POST', { reason });
 
-/** payouts.read_all: whether the Friday batch is switched off. */
+/** payouts.read_all: whether the payout batch is switched off. */
 export const getPayoutsPaused = (): Promise<PayoutsPaused> => apiRequest<PayoutsPaused>('/api/payouts/pause');
 
-/** payouts.manage: switches the Friday batch off or on. */
+/** payouts.manage: switches the payout batch off or on. */
 export const setPayoutsPaused = (paused: boolean): Promise<PayoutsPaused> =>
   _write<PayoutsPaused>('/api/payouts/pause', 'PUT', { paused });
+
+/** payouts.read_all: the payout period, the day it runs and the next run date. */
+export const getPayoutSchedule = (): Promise<PayoutSchedule> => apiRequest<PayoutSchedule>('/api/payouts/schedule');
+
+/** payouts.manage: sets the payout period and day; applies from the next run, past batches are not changed. */
+export const setPayoutSchedule = (input: SetPayoutScheduleInput): Promise<PayoutSchedule> =>
+  _write<PayoutSchedule>('/api/payouts/schedule', 'PUT', input);

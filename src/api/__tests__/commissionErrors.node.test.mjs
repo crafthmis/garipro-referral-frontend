@@ -39,6 +39,9 @@ test('each named code has plain wording', () => {
     purchase_not_paid: /Only a paid purchase/,
     record_locked: /already paid/,
     forbidden: /permission/,
+    period_invalid: /weekly, fortnightly or monthly/,
+    weekday_invalid: /Monday to Sunday/,
+    month_day_invalid: /1 to 28/,
     validation_failed: /highlighted/,
   };
   for (const [code, re] of Object.entries(cases)) {

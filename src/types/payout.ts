@@ -42,6 +42,7 @@ export type PayoutBatchStatus = 'open' | 'paused' | 'closed';
 
 export interface PayoutBatch {
   batch_id: number;
+  /** The run date of the batch (the name is kept from when batches ran on Fridays). */
   friday_date: string;
   status: PayoutBatchStatus;
   payout_count: number;
@@ -96,4 +97,23 @@ export interface WhtSchedule {
 
 export interface PayoutsPaused {
   paused: boolean;
+}
+
+/** How often a payout batch runs. */
+export type PayoutPeriod = 'weekly' | 'fortnightly' | 'monthly';
+
+/** GET and PUT /api/payouts/schedule: weekday is 1 (Monday) to 7 (Sunday), month_day 1 to 28, hour is Nairobi time. */
+export interface PayoutSchedule {
+  period: PayoutPeriod;
+  weekday: number;
+  month_day: number;
+  hour: number;
+  next_run_date: string;
+}
+
+/** PUT body: weekday is needed for weekly and fortnightly, month_day for monthly. */
+export interface SetPayoutScheduleInput {
+  period: PayoutPeriod;
+  weekday?: number;
+  month_day?: number;
 }
