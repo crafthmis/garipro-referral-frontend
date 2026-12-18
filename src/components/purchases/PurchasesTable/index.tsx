@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import DataTable, { type DataTableColumn } from '@/components/common/DataTable';
 import StatusPill, { type PillVariant } from '@/components/common/Form/StatusPill';
 import { formatDateTime } from '@/utils/format';
@@ -30,11 +30,13 @@ const COLUMNS: Array<DataTableColumn<Purchase>> = [
 interface PurchasesTableProps {
   purchases: Purchase[];
   isLoading: boolean;
+  /** When given, an Actions column shows what this returns for each row. */
+  renderActions?: (purchase: Purchase) => ReactNode;
 }
 
-const PurchasesTable = ({ purchases, isLoading }: PurchasesTableProps) => (
+const PurchasesTable = ({ purchases, isLoading, renderActions }: PurchasesTableProps) => (
   <DataTable
-    columns={COLUMNS}
+    columns={renderActions ? [...COLUMNS, { key: 'actions', header: 'Actions', stickyEnd: true, render: renderActions }] : COLUMNS}
     data={purchases}
     rowKey={(p) => p.purchase_id}
     isLoading={isLoading}

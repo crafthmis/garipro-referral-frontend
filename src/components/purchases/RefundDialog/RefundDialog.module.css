@@ -1,0 +1,12 @@
+.help {
+  margin: 0 0 1rem;
+  color: var(--amx-slate-500);
+  font-size: var(--font-size-sm);
+}
+
+.footer {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}

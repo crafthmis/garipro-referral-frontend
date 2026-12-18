@@ -1,0 +1,11 @@
+.paging {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.rowResult {
+  color: var(--amx-slate-400);
+  font-size: var(--font-size-sm);
+}

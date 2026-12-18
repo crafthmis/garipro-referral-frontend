@@ -1,4 +1,4 @@
-import { BookOpen, Building2, ClipboardList, CreditCard, FileQuestion, FileText, GraduationCap, LayoutDashboard, Mail, Receipt, ShoppingBag, TriangleAlert, UserPlus, Users, type LucideIcon } from 'lucide-react';
+import { Banknote, BookOpen, Building2, ClipboardList, CreditCard, FileQuestion, FileText, GraduationCap, Landmark, LayoutDashboard, Mail, Percent, Receipt, ShoppingBag, Wallet, TriangleAlert, UserPlus, Users, type LucideIcon } from 'lucide-react';
 import siteConfig from '@/config/siteConfig';
 import type { Role } from '@/types/auth';
 import { holdsAnyPermission } from '@/utils/permissions';
@@ -101,6 +101,15 @@ export const PERMISSION_MENU: PermissionMenuItem[] = [
   },
   { label: 'Purchases', icon: Receipt, anyOf: ['purchases.read_all'], hrefs: { admin: '/admin/purchases' } },
   { label: 'Users', icon: Users, anyOf: ['staff_users.create'], hrefs: { admin: '/admin/users' } },
+  {
+    label: 'Earnings',
+    icon: Wallet,
+    anyOf: ['commissions.read_own'],
+    hrefs: { instructor: '/instructor/earnings', content_creator: '/content-creator/earnings' },
+  },
+  { label: 'Commissions', icon: Percent, anyOf: ['commissions.read_all'], hrefs: { admin: '/admin/commissions' } },
+  { label: 'Payouts', icon: Banknote, anyOf: ['payouts.read_all'], hrefs: { admin: '/admin/payouts' } },
+  { label: 'Payout details', icon: Landmark, anyOf: ['payouts.read_all'], hrefs: { admin: '/admin/payout-details' } },
   { label: 'My school', icon: Building2, anyOf: ['instructors.read_own'], hrefs: { instructor: '/instructor/school' } },
 ];
 

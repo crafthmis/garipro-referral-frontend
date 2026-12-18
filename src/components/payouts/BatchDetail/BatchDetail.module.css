@@ -1,0 +1,45 @@
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.summary dt {
+  color: var(--amx-slate-500);
+  font-size: var(--font-size-sm);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 1.5rem;
+}
+
+.help {
+  margin: 0 0 1rem;
+  color: var(--amx-slate-500);
+  font-size: var(--font-size-sm);
+}
+
+.rowActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.footer {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
